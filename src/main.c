@@ -80,12 +80,15 @@ void	check_args(char **argv, t_cube *cubik)
 				reverse = FALSE;
 				if (ft_strstr(instructions[i], "\'"))
 					reverse = TRUE;
+				if (ft_strstr(instructions[i], "2"))
+					(cubik->turning_functions[i2]) (cubik, reverse);
 				(cubik->turning_functions[i2]) (cubik, reverse);
 			}
 	}
 	free(instructions);
 }
 
+//Thistlethwaite's algorithm
 int main(int argc, char **argv)
 {
 	t_cube *cubik;
