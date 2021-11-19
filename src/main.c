@@ -40,6 +40,28 @@ void	print_cube(char cube[6][9])
 	}
 }
 
+int		is_solved(char cube[6][9])
+{
+	int 	i;
+	int 	j;
+	char	compare_to;
+
+	i = 0;
+	while (i < 6)
+	{
+		j = 0;
+		compare_to = cube[i][0];
+		while (j < 9)
+		{
+			if (compare_to != cube[i][j])
+				return (0);
+			j++;
+		}
+		i++;
+	}
+	return (1);
+}
+
 int put_error(char *str)
 {
 	ft_putstr(str);
@@ -100,5 +122,5 @@ int main(int argc, char **argv)
 	init_misc(cubik);
 	check_args(argv, cubik);
 	print_cube(cubik->cube);
-	//print_cube(cubik->cube);
+	ft_putnbr(is_solved(cubik->cube));
 }
