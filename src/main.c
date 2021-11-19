@@ -110,7 +110,16 @@ void	check_args(char **argv, t_cube *cubik)
 	free(instructions);
 }
 
-//Thistlethwaite's algorithm
+void	phase_1(t_cube *cubik)
+{
+	while (!is_phase1_solved(cubik->cube))
+	{
+
+	}
+}
+
+//https://github.com/sb-fox/42_rubik
+//http://ozcubegirl.com/rubikscubesolution.html
 int main(int argc, char **argv)
 {
 	t_cube *cubik;
