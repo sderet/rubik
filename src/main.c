@@ -68,23 +68,24 @@ int put_error(char *str)
 	return (1);
 }
 
-void	init_misc(t_cube *cubik)
+void	init_misc(t_cube *rubik)
 {
-	cubik->turning_functions[0] = turn_f;
-	cubik->turning_functions[1] = turn_r;
-	cubik->turning_functions[2] = turn_u;
-	cubik->turning_functions[3] = turn_b;
-	cubik->turning_functions[4] = turn_l;
-	cubik->turning_functions[5] = turn_d;
-	cubik->moves[0] = 'F';
-	cubik->moves[1] = 'R';
-	cubik->moves[2] = 'U';
-	cubik->moves[3] = 'B';
-	cubik->moves[4] = 'L';
-	cubik->moves[5] = 'D';
+	rubik->turning_functions[0] = turn_f;
+	rubik->turning_functions[1] = turn_r;
+	rubik->turning_functions[2] = turn_u;
+	rubik->turning_functions[3] = turn_b;
+	rubik->turning_functions[4] = turn_l;
+	rubik->turning_functions[5] = turn_d;
+	rubik->moves[0] = 'F';
+	rubik->moves[1] = 'R';
+	rubik->moves[2] = 'U';
+	rubik->moves[3] = 'B';
+	rubik->moves[4] = 'L';
+	rubik->moves[5] = 'D';
+	rubik->move_list_size = 0;
 }
 
-void	check_args(char **argv, t_cube *cubik)
+void	check_args(char **argv, t_cube *rubik)
 {
 	int			i;
 	int			i2;
@@ -97,39 +98,42 @@ void	check_args(char **argv, t_cube *cubik)
 	{
 		i2 = -1;
 		while(++i2 < 6)
-			if (instructions[i][0] == cubik->moves[i2])
+			if (instructions[i][0] == rubik->moves[i2])
 			{
 				reverse = FALSE;
 				if (ft_strstr(instructions[i], "\'"))
 					reverse = TRUE;
 				if (ft_strstr(instructions[i], "2"))
-					(cubik->turning_functions[i2]) (cubik, reverse);
-				(cubik->turning_functions[i2]) (cubik, reverse);
+					(rubik->turning_functions[i2]) (rubik, reverse);
+				(rubik->turning_functions[i2]) (rubik, reverse);
+				free(instructions[i]);
 			}
 	}
 	free(instructions);
 }
 
-void	phase_1(t_cube *cubik)
+/*void	phase_1(t_cube *rubik)
 {
-	while (!is_phase1_solved(cubik->cube))
+	while (!is_phase1_solved(rubik->cube))
 	{
 
 	}
-}
+}*/
 
 //https://github.com/sb-fox/42_rubik
 //http://ozcubegirl.com/rubikscubesolution.html
 int main(int argc, char **argv)
 {
-	t_cube *cubik;
+	t_cube *rubik;
 
 	if (argc < 2)
 		return (put_error("Usage: ./rubik \"[valid move sequence]\"\n"));
-	cubik = (t_cube*)malloc(sizeof(t_cube));
-	init_cube(cubik);
-	init_misc(cubik);
-	check_args(argv, cubik);
-	print_cube(cubik->cube);
-	ft_putnbr(is_solved(cubik->cube));
+	rubik = (t_cube*)malloc(sizeof(t_cube));
+	init_cube(rubik);
+	init_misc(rubik);
+	check_args(argv, rubik);
+	print_cube(rubik->cube);
+	solve_phase_1(rubik);
+	print_cube(rubik->cube);
+	ft_putnbr(is_solved(rubik->cube));
 }

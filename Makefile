@@ -12,7 +12,7 @@
 
 NAME = rubik
 
-SRC = main.c cube_getset.c cube_turn.c
+SRC = main.c cube_getset.c cube_turn.c phase1.c
 SRCS_FOLDER = src/
 
 HEAD_FILES = rubik.h

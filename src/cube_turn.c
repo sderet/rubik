@@ -15,6 +15,7 @@ void	rotate_face(t_cube *cube, int face, int reverse, char tmpcube[6][9])
 		set_col(cube->cube[face], 0, tmp, FALSE);
 		get_col(tmpcube[face], 0, tmp);
 		set_row(cube->cube[face], 0, tmp, TRUE);
+		free(tmp);
 		return ;
 	}
 	get_col(tmpcube[face], 2, tmp);
@@ -25,6 +26,7 @@ void	rotate_face(t_cube *cube, int face, int reverse, char tmpcube[6][9])
 	set_row(cube->cube[face], 2, tmp, FALSE);
 	get_row(tmpcube[face], 0, tmp);
 	set_col(cube->cube[face], 0, tmp, TRUE);
+	free(tmp);
 }
 
 void	turn_f(t_cube *cube, int reverse)
