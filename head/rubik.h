@@ -64,6 +64,7 @@ void			turn_l(t_cube *cube, int reverse);
 void			turn_u(t_cube *cube, int reverse);
 void			turn_d(t_cube *cube, int reverse);
 
+void			add_move(t_cube *rubik, char *move);
 
 void			solve_phase_1(t_cube *rubik);
 

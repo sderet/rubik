@@ -70,12 +70,12 @@ int put_error(char *str)
 
 void	init_misc(t_cube *rubik)
 {
-	rubik->turning_functions[0] = turn_f;
-	rubik->turning_functions[1] = turn_r;
-	rubik->turning_functions[2] = turn_u;
-	rubik->turning_functions[3] = turn_b;
-	rubik->turning_functions[4] = turn_l;
-	rubik->turning_functions[5] = turn_d;
+	rubik->turning_functions[F] = turn_f;
+	rubik->turning_functions[R] = turn_r;
+	rubik->turning_functions[U] = turn_u;
+	rubik->turning_functions[B] = turn_b;
+	rubik->turning_functions[L] = turn_l;
+	rubik->turning_functions[D] = turn_d;
 	rubik->moves[0] = 'F';
 	rubik->moves[1] = 'R';
 	rubik->moves[2] = 'U';
@@ -83,6 +83,28 @@ void	init_misc(t_cube *rubik)
 	rubik->moves[4] = 'L';
 	rubik->moves[5] = 'D';
 	rubik->move_list_size = 0;
+	ft_bzero(&rubik->move_list, sizeof(rubik->move_list));
+}
+
+void	add_move(t_cube *rubik, char *move)
+{
+	int		reverse;
+	int		i;
+
+	reverse = FALSE;
+	if (ft_strstr(move, "\'"))
+		reverse = TRUE;
+	i = -1;
+	while(++i < 6)
+	{
+			if (move[0] == rubik->moves[i])
+			{
+				if (ft_strstr(move, "2"))
+					(rubik->turning_functions[i]) (rubik, reverse);
+				(rubik->turning_functions[i]) (rubik, reverse);
+			}
+	}
+	ft_strncpy(rubik->move_list[rubik->move_list_size], move, 3);
 }
 
 void	check_args(char **argv, t_cube *rubik)
