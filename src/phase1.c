@@ -14,7 +14,7 @@ static int		is_phase_1_done(char cube[6][9])
 
 void		    align_in_one_rotation(t_cube *rubik)
 {
-	if (rubik->cube[L][UP] == rubik->cube[F][MIDDLE] && rubik->cube[U][MIDDLE_RIGHT] == rubik->cube[U][MIDDLE])
+	if (rubik->cube[R][UP] == rubik->cube[F][MIDDLE] && rubik->cube[U][MIDDLE_RIGHT] == rubik->cube[U][MIDDLE])
 	{
 		ft_putstr("turn up the heat");
 		turn_u(rubik, FALSE);
