@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2021/11/26 13:45:13 by sderet            #+#    #+#             */
+/*   Updated: 2021/11/26 18:38:04 by sderet           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../head/rubik.h"
 
 void	init_cube(t_cube *cube)
@@ -62,6 +74,22 @@ int		is_solved(char cube[6][9])
 	return (1);
 }
 
+int		face_contains_color(char cube[6][9], int face, int color)
+{
+	int i;
+
+	i = 0;
+	while (i < 9)
+	{
+		if (cube[face][i] == color)
+		{
+			return (i);
+		}
+		i++;
+	}
+	return (-1);
+}
+
 int put_error(char *str)
 {
 	ft_putstr(str);
@@ -70,6 +98,10 @@ int put_error(char *str)
 
 void	init_misc(t_cube *rubik)
 {
+	int	tmplr[4] = {F, D, B, U};
+	int tmpud[4] = {F, R, B, L};
+	int tmpfb[4] = {U, R, D, L};
+
 	rubik->turning_functions[F] = turn_f;
 	rubik->turning_functions[R] = turn_r;
 	rubik->turning_functions[U] = turn_u;
@@ -83,7 +115,26 @@ void	init_misc(t_cube *rubik)
 	rubik->moves[4] = 'L';
 	rubik->moves[5] = 'D';
 	rubik->move_list_size = 0;
-	ft_bzero(&rubik->move_list, sizeof(rubik->move_list));
+	ft_memcpy(rubik->lr_order, tmplr, sizeof(tmplr));
+	ft_memcpy(rubik->ud_order, tmpud, sizeof(tmpud));
+	ft_memcpy(rubik->fb_order, tmpfb, sizeof(tmpfb));
+}
+
+void	add_move_by_side_number(t_cube *rubik, int move, int how_many)
+{
+	char *strmove;
+	char *tmp;
+
+	strmove = ft_strjoin(ft_strsub(rubik->moves, move, 1), "");
+	tmp = strmove;
+	if (how_many == 2)
+		strmove = ft_strjoin(strmove, "2");
+	else if (how_many == 3 || how_many == -1)
+		strmove = ft_strjoin(strmove, "'");
+	if (how_many == 2 || how_many == 3 || how_many == -1)
+		free(tmp);
+	add_move(rubik, strmove);
+	free(strmove);
 }
 
 void	add_move(t_cube *rubik, char *move)
@@ -154,8 +205,6 @@ int main(int argc, char **argv)
 	init_cube(rubik);
 	init_misc(rubik);
 	check_args(argv, rubik);
-	print_cube(rubik->cube);
 	solve_phase_1(rubik);
-	print_cube(rubik->cube);
 	ft_putnbr(is_solved(rubik->cube));
 }

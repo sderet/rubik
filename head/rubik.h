@@ -1,4 +1,14 @@
-
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rubik.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2021/11/26 13:45:28 by sderet            #+#    #+#             */
+/*   Updated: 2021/11/26 18:39:43 by sderet           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef RUBIK_H
 # define RUBIK_H
@@ -41,6 +51,10 @@ typedef struct	s_cube
 
 	char	move_list[300][3];
 	int		move_list_size;
+
+	int		lr_order[4];
+	int		ud_order[4];
+	int		fb_order[4];
 }				t_cube;
 
 typedef struct	s_coord
@@ -64,7 +78,10 @@ void			turn_l(t_cube *cube, int reverse);
 void			turn_u(t_cube *cube, int reverse);
 void			turn_d(t_cube *cube, int reverse);
 
+void			add_move_by_side_number(t_cube *rubik, int move, int how_many);
 void			add_move(t_cube *rubik, char *move);
+
+void			print_cube(char cube[6][9]);
 
 void			solve_phase_1(t_cube *rubik);
 
