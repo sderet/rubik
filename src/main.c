@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:13 by sderet            #+#    #+#             */
-/*   Updated: 2021/11/26 18:38:04 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/02 18:05:08 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,20 @@ void	print_cube(char cube[6][9])
 				ft_putchar('\n');
 			j++;
 		}
+		ft_putchar('\n');
+		i++;
+	}
+	ft_putchar('\n');
+}
+
+void	print_moves(t_cube *rubik)
+{
+	int i;
+
+	i = 0;
+	while (i < rubik->move_list_size)
+	{
+		ft_putstr(rubik->move_list[i]);
 		ft_putchar('\n');
 		i++;
 	}
@@ -125,9 +139,11 @@ void	add_move_by_side_number(t_cube *rubik, int move, int how_many)
 	char *strmove;
 	char *tmp;
 
+	if (how_many == 0)
+		return ;
 	strmove = ft_strjoin(ft_strsub(rubik->moves, move, 1), "");
 	tmp = strmove;
-	if (how_many == 2)
+	if (how_many == 2 || how_many == -2)
 		strmove = ft_strjoin(strmove, "2");
 	else if (how_many == 3 || how_many == -1)
 		strmove = ft_strjoin(strmove, "'");
@@ -156,6 +172,7 @@ void	add_move(t_cube *rubik, char *move)
 			}
 	}
 	ft_strncpy(rubik->move_list[rubik->move_list_size], move, 3);
+	rubik->move_list_size++;
 }
 
 void	check_args(char **argv, t_cube *rubik)
@@ -206,5 +223,5 @@ int main(int argc, char **argv)
 	init_misc(rubik);
 	check_args(argv, rubik);
 	solve_phase_1(rubik);
-	ft_putnbr(is_solved(rubik->cube));
+	print_moves(rubik);
 }
