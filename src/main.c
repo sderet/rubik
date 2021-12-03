@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:13 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/02 18:05:08 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/03 19:13:29 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,10 @@ void	print_moves(t_cube *rubik)
 	while (i < rubik->move_list_size)
 	{
 		ft_putstr(rubik->move_list[i]);
-		ft_putchar('\n');
+		ft_putchar(' ');
 		i++;
 	}
+	ft_putchar('\n');
 }
 
 int		is_solved(char cube[6][9])
@@ -223,5 +224,5 @@ int main(int argc, char **argv)
 	init_misc(rubik);
 	check_args(argv, rubik);
 	solve_phase_1(rubik);
-	print_moves(rubik);
+	//print_moves(rubik);
 }
