@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:13 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/03 19:13:29 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/09 20:12:11 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void	print_cube(char cube[6][9])
 {
 	int i;
 	int j;
+	char sides[6] = {'F', 'R', 'U', 'B', 'L', 'D'};
 
 	i = 0;
 	while (i < 6)
@@ -42,7 +43,8 @@ void	print_cube(char cube[6][9])
 		j = 0;
 		while (j < 9)
 		{
-			ft_putnbr(cube[i][j]);
+			//ft_putnbr(cube[i][j]);
+			ft_putchar(sides[(unsigned char)(cube[i][j])]);
 			if ((j + 1) % 3 == 0)
 				ft_putchar('\n');
 			j++;
@@ -140,7 +142,7 @@ void	add_move_by_side_number(t_cube *rubik, int move, int how_many)
 	char *strmove;
 	char *tmp;
 
-	if (how_many == 0)
+	if (how_many == 0 || how_many == 4 || how_many == -4)
 		return ;
 	strmove = ft_strjoin(ft_strsub(rubik->moves, move, 1), "");
 	tmp = strmove;
@@ -198,6 +200,9 @@ void	check_args(char **argv, t_cube *rubik)
 					(rubik->turning_functions[i2]) (rubik, reverse);
 				(rubik->turning_functions[i2]) (rubik, reverse);
 				free(instructions[i]);
+				ft_putstr(instructions[i]);
+				ft_putchar('\n');
+				check_broken_cube(rubik);
 			}
 	}
 	free(instructions);
@@ -224,5 +229,6 @@ int main(int argc, char **argv)
 	init_misc(rubik);
 	check_args(argv, rubik);
 	solve_phase_1(rubik);
+	solve_phase_2(rubik);
 	//print_moves(rubik);
 }

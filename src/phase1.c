@@ -6,29 +6,11 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:22 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/03 19:46:43 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/09 16:31:06 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../head/rubik.h"
-
-int				get_turn_direction(int origin, int destination, int order[4])
-{
-	int i;
-	int tmpo;
-	int tmpd;
-
-	i = 0;
-	while (i < 4)
-	{
-		if (order[i] == origin)
-			tmpo = i;
-		if (order[i] == destination)
-			tmpd = i;
-		i++;
-	}
-	return (tmpd - tmpo);
-}
 
 static int		is_phase_1_done(char cube[6][9])
 {
@@ -140,7 +122,6 @@ void			move_unreachable_cubie(t_cube *rubik)
 void			solve_phase_1(t_cube *rubik)
 {
 	int i = 0;
-
 
 	print_cube(rubik->cube);
     while (!is_phase_1_done(rubik->cube) && i++ < 10)

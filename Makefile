@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: sderet <marvin@42.fr>                      +#+  +:+       +#+         #
+#    By: sderet <sderet@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2017/12/13 15:33:21 by sderet            #+#    #+#              #
-#    Updated: 2018/09/25 18:50:26 by sderet           ###   ########.fr        #
+#    Updated: 2021/12/09 16:40:38 by sderet           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = rubik
 
-SRC = main.c cube_getset.c cube_turn.c phase1.c
+SRC = main.c cube_getset.c cube_turn.c phase1.c phase2.c get_turn_direction.c
 SRCS_FOLDER = src/
 
 HEAD_FILES = rubik.h
