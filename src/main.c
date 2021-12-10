@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:13 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/10 14:21:18 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/10 20:56:16 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -208,16 +208,7 @@ void	check_args(char **argv, t_cube *rubik)
 	free(instructions);
 }
 
-/*void	phase_1(t_cube *rubik)
-{
-	while (!is_phase1_solved(rubik->cube))
-	{
-
-	}
-}*/
-
-//https://github.com/sb-fox/42_rubik
-//http://ozcubegirl.com/rubikscubesolution.html
+//https://ruwix.com/the-rubiks-cube/how-to-solve-the-rubiks-cube-beginners-method/
 int main(int argc, char **argv)
 {
 	t_cube *rubik;
