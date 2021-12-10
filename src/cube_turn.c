@@ -104,24 +104,24 @@ void	turn_r(t_cube *cube, int reverse)
 	if (reverse == FALSE)
 	{
 		get_col(tmpcube[U], 2, tmp);
-		set_col(cube->cube[B], 0, tmp, FALSE);
+		set_col(cube->cube[B], 0, tmp, TRUE);
 		get_col(tmpcube[B], 0, tmp);
 		set_col(cube->cube[D], 2, tmp, TRUE);
 		get_col(tmpcube[D], 2, tmp);
 		set_col(cube->cube[F], 2, tmp, FALSE);
 		get_col(tmpcube[F], 2, tmp);
-		set_col(cube->cube[U], 2, tmp, TRUE);
+		set_col(cube->cube[U], 2, tmp, FALSE);
 		free(tmp);
 		return ;
 	}
 	get_col(tmpcube[B], 0, tmp);
-	set_col(cube->cube[U], 2, tmp, FALSE);
+	set_col(cube->cube[U], 2, tmp, TRUE);
 	get_col(tmpcube[D], 2, tmp);
 	set_col(cube->cube[B], 0, tmp, TRUE);
 	get_col(tmpcube[F], 2, tmp);
 	set_col(cube->cube[D], 2, tmp, FALSE);
 	get_col(tmpcube[U], 2, tmp);
-	set_col(cube->cube[F], 2, tmp, TRUE);
+	set_col(cube->cube[F], 2, tmp, FALSE);
 	free(tmp);
 }
 
@@ -136,24 +136,24 @@ void	turn_l(t_cube *cube, int reverse)
 	if (reverse == FALSE)
 	{
 		get_col(tmpcube[B], 2, tmp);
-		set_col(cube->cube[U], 0, tmp, FALSE);
+		set_col(cube->cube[U], 0, tmp, TRUE);
 		get_col(tmpcube[D], 0, tmp);
 		set_col(cube->cube[B], 2, tmp, TRUE);
 		get_col(tmpcube[F], 0, tmp);
 		set_col(cube->cube[D], 0, tmp, FALSE);
 		get_col(tmpcube[U], 0, tmp);
-		set_col(cube->cube[F], 0, tmp, TRUE);
+		set_col(cube->cube[F], 0, tmp, FALSE);
 		free(tmp);
 		return ;
 	}
 	get_col(tmpcube[U], 0, tmp);
-	set_col(cube->cube[B], 2, tmp, FALSE);
+	set_col(cube->cube[B], 2, tmp, TRUE);
 	get_col(tmpcube[B], 2, tmp);
 	set_col(cube->cube[D], 0, tmp, TRUE);
 	get_col(tmpcube[D], 0, tmp);
 	set_col(cube->cube[F], 0, tmp, FALSE);
 	get_col(tmpcube[F], 0, tmp);
-	set_col(cube->cube[U], 0, tmp, TRUE);
+	set_col(cube->cube[U], 0, tmp, FALSE);
 	free(tmp);
 }
 

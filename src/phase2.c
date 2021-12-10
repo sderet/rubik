@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/03 20:21:47 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/09 20:27:07 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/10 20:51:25 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,12 @@ static int		is_phase_2_done(char cube[6][9])
             cube[R][DOWN_LEFT] == R);
 }
 
-void			align_back_cubie(t_cube *rubik)
+void			align_back_cubie(t_cube *rubik, int j)
 {
 	int i;
 	int	back_cubies[4] = {UP_LEFT, UP_RIGHT, DOWN_RIGHT, DOWN_LEFT};
 	int	adjacent[8] = {R, UP_RIGHT, U, UP_LEFT, L, DOWN_LEFT, D, DOWN_RIGHT};
+	int movement;
 
 	i = 0;
 	while (i < 4)
@@ -47,15 +48,16 @@ void			align_back_cubie(t_cube *rubik)
 		{
 			if (rubik->cube[adjacent[i * 2]][adjacent[(i * 2) + 1]])
 			{
-				add_move_by_side_number(rubik, B,
-					1 - get_turn_direction(adjacent[i * 2],
+				movement = - 1 - get_turn_direction(adjacent[i * 2],
 					rubik->cube[adjacent[i * 2]][adjacent[(i * 2) + 1]],
-					rubik->fb_order));
-				add_move_by_side_number(rubik, adjacent[i * 2], 2);
+					rubik->fb_order);
+				j = get_position_turned(adjacent[i * 2], - movement, rubik->fb_order);
+				add_move_by_side_number(rubik, B, movement);
+				add_move_by_side_number(rubik, j, 2);
 				add_move_by_side_number(rubik, B, 1);
-				add_move_by_side_number(rubik, adjacent[i * 2], 2);
+				add_move_by_side_number(rubik, j, 2);
 				add_move_by_side_number(rubik, B, -1);
-				add_move_by_side_number(rubik, adjacent[i * 2], 2);
+				add_move_by_side_number(rubik, j, 2);
 				return ;
 			}
 		}
@@ -65,11 +67,12 @@ void			align_back_cubie(t_cube *rubik)
 
 void			solve_phase_2(t_cube *rubik)
 {
-	align_back_cubie(rubik);
-	print_cube(rubik->cube);
-	print_moves(rubik);
-	if (!is_phase_2_done(rubik->cube))
+	int i = 0;
+	
+	while (!is_phase_2_done(rubik->cube) && i++ < 5)
 	{
-		return ;
+		align_back_cubie(rubik, 0);
+		print_cube(rubik->cube);
+		print_moves(rubik);
 	}
 }
