@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/09 16:05:14 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/10 20:49:30 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/16 15:01:01 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,6 @@ int				get_position_turned(int origin, int how_many, int order[4])
 		if (order[i] == origin)
 			tmppos = i;
 	tmppos = tmppos + how_many;
-	ft_putnbr(how_many);
-	ft_putstr("represente\n");
 	if (tmppos < 0)
 		tmppos += 4;
 	if (tmppos > 3)

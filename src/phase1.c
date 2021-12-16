@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:22 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/09 16:31:06 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/16 15:57:47 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void			align_updown(t_cube *rubik, int i)
 {
 	int sides[3] = {R, B, L};
 	int adjacent_cube1[3] = {MIDDLE_RIGHT, UP, MIDDLE_LEFT};
-	int adjacent_cube2[3] = {MIDDLE_LEFT, DOWN, MIDDLE_RIGHT};
+	int adjacent_cube2[3] = {MIDDLE_RIGHT, DOWN, MIDDLE_LEFT};
 	int movecounter;
 
 	i = 0;
@@ -124,13 +124,15 @@ void			solve_phase_1(t_cube *rubik)
 	int i = 0;
 
 	print_cube(rubik->cube);
-    while (!is_phase_1_done(rubik->cube) && i++ < 10)
+    while (!is_phase_1_done(rubik->cube) && i++ < 9)
     {
 		align_edge_cubie(rubik);
-		move_unreachable_cubie(rubik);
+		//move_unreachable_cubie(rubik);
 		print_cube(rubik->cube);
 		print_moves(rubik);
     }
 	if (is_phase_1_done(rubik->cube))
 		ft_putstr("phase 1 done\n");
+	else
+		ft_putstr("phase 1 not done lol\n");
 }
