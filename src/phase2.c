@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/03 20:21:47 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/16 16:32:13 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/16 16:40:47 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -157,7 +157,7 @@ void			solve_phase_2(t_cube *rubik)
 		print_moves(rubik);
 	}
 	if (is_phase_2_done(rubik->cube))
-	{
 		ft_putstr("phase 2 done\n");
-	}
+	else
+		ft_putstr("phase 2 not done lol\n");
 }
