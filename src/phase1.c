@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:22 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/16 15:57:47 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/17 18:10:37 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ void		    align_edge_cubie(t_cube *rubik)
 	align_leftright(rubik, 0);
 }
 
-void			move_unreachable_cubie(t_cube *rubik)
+static void		move_unreachable_cubie(t_cube *rubik)
 {
 	int sides_to_move[4] = {U, L, D, R};
 	int side_on_F[4] = {UP, MIDDLE_LEFT, DOWN, MIDDLE_RIGHT};
@@ -127,7 +127,7 @@ void			solve_phase_1(t_cube *rubik)
     while (!is_phase_1_done(rubik->cube) && i++ < 9)
     {
 		align_edge_cubie(rubik);
-		//move_unreachable_cubie(rubik);
+		move_unreachable_cubie(rubik);
 		print_cube(rubik->cube);
 		print_moves(rubik);
     }

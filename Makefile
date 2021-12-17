@@ -6,13 +6,14 @@
 #    By: sderet <sderet@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2017/12/13 15:33:21 by sderet            #+#    #+#              #
-#    Updated: 2021/12/09 16:40:38 by sderet           ###   ########.fr        #
+#    Updated: 2021/12/17 17:25:58 by sderet           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = rubik
 
-SRC = main.c cube_getset.c cube_turn.c phase1.c phase2.c get_turn_direction.c
+SRC = main.c cube_getset.c cube_turn.c get_turn_direction.c \
+	phase1.c phase2.c phase3.c
 SRCS_FOLDER = src/
 
 HEAD_FILES = rubik.h

@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:13 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/16 15:59:09 by sderet           ###   ########.fr       */
+/*   Updated: 2021/12/17 17:36:45 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -221,5 +221,6 @@ int main(int argc, char **argv)
 	check_args(argv, rubik);
 	solve_phase_1(rubik);
 	solve_phase_2(rubik);
+	solve_phase_3(rubik);
 	//print_moves(rubik);
 }
