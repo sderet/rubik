@@ -1,0 +1,67 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   phase5.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2022/01/14 14:21:07 by sderet            #+#    #+#             */
+/*   Updated: 2022/01/14 20:44:08 by sderet           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../head/rubik.h"
+
+int		is_phase_5_done(char cube[6][9])
+{
+	int i;
+
+	i = -1;
+	if (is_phase_4_done(cube) == TRUE &&
+			cube[U][UP] == U && cube[L][MIDDLE_LEFT] == L &&
+			cube[R][MIDDLE_RIGHT] == R && cube[D][DOWN] == D)
+			return (TRUE);
+	return (FALSE);
+}
+
+static void		back_edges(t_cube *rubik)
+{
+	int i;
+	int origin[4] = {L, D, R, U};
+	int exact_place[4] = {MIDDLE_LEFT, DOWN, MIDDLE_RIGHT, UP};
+	int turned;
+
+	i = -1;
+	while (++i < 4)
+	{
+		turned = get_position_turned(origin[i], -1, rubik->fb_order);
+		if (rubik->cube[origin[i]][exact_place[i]] == turned)
+		{
+			turned = get_position_turned(origin[i], 1, rubik->fb_order);
+			add_move_by_side_number(rubik, turned, 1);
+			add_move_by_side_number(rubik, B, 1);
+			add_move_by_side_number(rubik, turned, -1);
+			add_move_by_side_number(rubik, B, 1);
+			add_move_by_side_number(rubik, turned, 1);
+			add_move_by_side_number(rubik, B, 2);
+			add_move_by_side_number(rubik, turned, -1);
+			add_move_by_side_number(rubik, B, 1);
+		}
+	}
+}
+
+void			solve_phase_5(t_cube *rubik)
+{
+	int i = 0;
+
+	while (!is_phase_5_done(rubik->cube) && i++ < 10)
+	{
+		back_edges(rubik);
+		print_cube(rubik->cube);
+		print_moves(rubik);
+	}
+	if (is_phase_5_done(rubik->cube))
+		ft_putstr("phase 5 done\n");
+	else
+		ft_putstr("phase 5 not done lol\n");
+}

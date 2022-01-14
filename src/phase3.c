@@ -6,13 +6,13 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/16 19:16:32 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/17 18:10:51 by sderet           ###   ########.fr       */
+/*   Updated: 2022/01/14 20:08:33 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../head/rubik.h"
 
-static int		is_phase_3_done(char cube[6][9])
+int		is_phase_3_done(char cube[6][9])
 {
 	int i;
 

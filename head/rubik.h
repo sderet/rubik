@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:28 by sderet            #+#    #+#             */
-/*   Updated: 2021/12/16 19:20:56 by sderet           ###   ########.fr       */
+/*   Updated: 2022/01/14 20:12:59 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,9 +89,15 @@ void			check_broken_cube(t_cube *rubik);
 int				get_turn_direction(int origin, int destination, int order[4]);
 int				get_position_turned(int origin, int how_many, int order[4]);
 
+
+int				is_phase_3_done(char cube[6][9]);
+int				is_phase_4_done(char cube[6][9]);
+
 void			solve_phase_1(t_cube *rubik);
 void			solve_phase_2(t_cube *rubik);
 void			solve_phase_3(t_cube *rubik);
+void			solve_phase_4(t_cube *rubik);
+void			solve_phase_5(t_cube *rubik);
 
 
 #endif
