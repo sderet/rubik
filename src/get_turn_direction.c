@@ -71,8 +71,6 @@ void	check_broken_cube(t_cube *rubik)
 	int j;
 	i = 0;
 	j = 0;
-	int value = -1;
-	value = rubik->cube[0][0];
 	while (i < 3)
 	{
 		while (j < 3)

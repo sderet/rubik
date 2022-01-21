@@ -14,9 +14,6 @@
 
 int		is_phase_4_done(char cube[6][9])
 {
-	int i;
-
-	i = -1;
 	if (is_phase_3_done(cube) == TRUE &&
 			cube[B][UP] == B && cube[B][MIDDLE_LEFT] == B &&
 			cube[B][MIDDLE_RIGHT] == B && cube[B][DOWN] == B)

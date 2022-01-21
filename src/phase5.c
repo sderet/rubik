@@ -14,9 +14,6 @@
 
 int		is_phase_5_done(char cube[6][9])
 {
-	int i;
-
-	i = -1;
 	if (is_phase_4_done(cube) == TRUE &&
 			cube[U][UP] == U && cube[L][MIDDLE_LEFT] == L &&
 			cube[R][MIDDLE_RIGHT] == R && cube[D][DOWN] == D)
@@ -50,13 +47,53 @@ static void		back_edges(t_cube *rubik)
 	}
 }
 
+static void		back_edges_opposites(t_cube *rubik)
+{
+	int i;
+	int origin[4] = {L, D, R, U};
+	int exact_place[4] = {MIDDLE_LEFT, DOWN, MIDDLE_RIGHT, UP};
+	int turned;
+	int doubleturn;
+
+	i = -1;
+	while (++i < 4)
+	{
+		turned = get_position_turned(origin[i], -2, rubik->fb_order);
+		if (rubik->cube[origin[i]][exact_place[i]] == turned)
+		{
+			ft_putstr("deez");
+			doubleturn = get_position_turned(origin[i], 2, rubik->fb_order);
+			turned = get_position_turned(origin[i], 1, rubik->fb_order);
+			add_move_by_side_number(rubik, doubleturn, 1);
+			add_move_by_side_number(rubik, B, 1);
+			add_move_by_side_number(rubik, doubleturn, -1);
+			add_move_by_side_number(rubik, B, 1);
+			add_move_by_side_number(rubik, doubleturn, 1);
+			add_move_by_side_number(rubik, B, 2);
+			add_move_by_side_number(rubik, doubleturn, -1);
+			add_move_by_side_number(rubik, B, 1);
+			return ;
+			add_move_by_side_number(rubik, turned, 1);
+			add_move_by_side_number(rubik, B, 1);
+			add_move_by_side_number(rubik, turned, -1);
+			add_move_by_side_number(rubik, B, 1);
+			add_move_by_side_number(rubik, turned, 1);
+			add_move_by_side_number(rubik, B, 2);
+			add_move_by_side_number(rubik, turned, -1);
+			add_move_by_side_number(rubik, B, 1);
+			return ;
+		}
+	}
+}
+
 void			solve_phase_5(t_cube *rubik)
 {
 	int i = 0;
 
-	while (!is_phase_5_done(rubik->cube) && i++ < 10)
+	while (!is_phase_5_done(rubik->cube) && i++ < 1)
 	{
 		back_edges(rubik);
+		back_edges_opposites(rubik);
 		print_cube(rubik->cube);
 		print_moves(rubik);
 	}

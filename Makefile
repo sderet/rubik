@@ -33,6 +33,7 @@ CFLAGS = -Wall -Wextra -Werror -g
 
 all:
 	@$(MAKE) $@ -C $(LIBFT_FOLDER)
+	@mkdir -p obj
 	@$(MAKE) $(NAME)
 
 debug: CFLAGS += -g
@@ -40,7 +41,7 @@ debug: CFLAGS += -g
 debug: all
 
 $(NAME): ./libft/libft.a $(OBJ)
-	@$(CC) $(LIBS) -o $(NAME) $(OBJ) $(CFLAGS)
+	@$(CC) -o $(NAME) $(OBJ) $(CFLAGS) $(LIBS)
 	@echo "Successfully compiled $(NAME)"
 
 $(OBJ_FOLDER)%.o: $(SRCS_FOLDER)%.c $(HEAD)
@@ -49,7 +50,7 @@ $(OBJ_FOLDER)%.o: $(SRCS_FOLDER)%.c $(HEAD)
 
 clean:
 	@$(MAKE) $@ -C $(LIBFT_FOLDER)
-	@rm -rf $(OBJ)
+	@rm -rf $(OBJ_FOLDER)
 	@echo "$(NAME) clean successful"
 	
 fclean: clean
