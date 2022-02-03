@@ -144,8 +144,8 @@ void			solve_phase_1(t_cube *rubik)
     while (!is_phase_1_done(rubik->cube) && i++ < 9)
     {
 		align_edge_cubie(rubik);
-		move_unreachable_cubie(rubik);
 		move_wrong_place_cubie(rubik);
+		move_unreachable_cubie(rubik);
 		print_cube(rubik->cube);
 		print_moves(rubik);
     }

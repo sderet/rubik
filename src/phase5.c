@@ -26,13 +26,15 @@ static void		back_edges(t_cube *rubik)
 	int i;
 	int origin[4] = {L, D, R, U};
 	int exact_place[4] = {MIDDLE_LEFT, DOWN, MIDDLE_RIGHT, UP};
+	int exact_place_turned[4] = {DOWN, MIDDLE_RIGHT, UP, MIDDLE_LEFT};
 	int turned;
-
+	
 	i = -1;
 	while (++i < 4)
 	{
 		turned = get_position_turned(origin[i], -1, rubik->fb_order);
-		if (rubik->cube[origin[i]][exact_place[i]] == turned)
+		if (rubik->cube[origin[i]][exact_place[i]] == turned ||
+			rubik->cube[turned][exact_place_turned[i]] == origin[i])
 		{
 			turned = get_position_turned(origin[i], 1, rubik->fb_order);
 			add_move_by_side_number(rubik, turned, 1);
