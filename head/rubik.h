@@ -92,12 +92,14 @@ int				get_position_turned(int origin, int how_many, int order[4]);
 
 int				is_phase_3_done(char cube[6][9]);
 int				is_phase_4_done(char cube[6][9]);
+int				is_phase_5_done(char cube[6][9]);
 
 void			solve_phase_1(t_cube *rubik);
 void			solve_phase_2(t_cube *rubik);
 void			solve_phase_3(t_cube *rubik);
 void			solve_phase_4(t_cube *rubik);
 void			solve_phase_5(t_cube *rubik);
+void			solve_phase_6(t_cube *rubik);
 
 
 #endif

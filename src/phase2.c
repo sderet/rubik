@@ -159,5 +159,8 @@ void			solve_phase_2(t_cube *rubik)
 	if (is_phase_2_done(rubik->cube))
 		ft_putstr("phase 2 done\n");
 	else
+	{
 		ft_putstr("phase 2 not done lol\n");
+		exit(EXIT_FAILURE);
+	}
 }

@@ -58,7 +58,7 @@ void			align_leftright(t_cube *rubik, int i)
 {
 	int sides[3] = {D, B, U};
 	int adjacent_cube1[3] = {DOWN, MIDDLE_RIGHT, UP};
-	int adjacent_cube2[3] = {UP, MIDDLE_LEFT, DOWN};
+	int adjacent_cube2[3] = {DOWN, MIDDLE_LEFT, UP};
 	int movecounter;
 
 	i = 0;
@@ -141,7 +141,7 @@ void			solve_phase_1(t_cube *rubik)
 	int i = 0;
 
 	print_cube(rubik->cube);
-    while (!is_phase_1_done(rubik->cube) && i++ < 9)
+    while (!is_phase_1_done(rubik->cube) && i++ < 10)
     {
 		align_edge_cubie(rubik);
 		move_wrong_place_cubie(rubik);
@@ -152,5 +152,8 @@ void			solve_phase_1(t_cube *rubik)
 	if (is_phase_1_done(rubik->cube))
 		ft_putstr("phase 1 done\n");
 	else
+	{
 		ft_putstr("phase 1 not done lol\n");
+		exit(EXIT_FAILURE);
+	}
 }

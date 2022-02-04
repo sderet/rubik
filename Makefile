@@ -13,7 +13,7 @@
 NAME = rubik
 
 SRC = main.c cube_getset.c cube_turn.c get_turn_direction.c \
-	phase1.c phase2.c phase3.c phase4.c phase5.c
+	phase1.c phase2.c phase3.c phase4.c phase5.c phase6.c
 SRCS_FOLDER = src/
 
 HEAD_FILES = rubik.h
