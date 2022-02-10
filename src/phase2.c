@@ -60,6 +60,28 @@ void			move_unreachable_cubies(t_cube *rubik)
 	}
 }
 
+void			move_wrong_place_cubie(t_cube *rubik)
+{
+	int front_cubie[4] = {UP_LEFT, UP_RIGHT, DOWN_RIGHT, DOWN_LEFT};
+	int sides[8] = {L, U, U, R, R, D, D, U};
+	int side_cubies[8] = {UP_RIGHT, DOWN_LEFT, DOWN_RIGHT, UP_LEFT, DOWN_LEFT, UP_RIGHT, UP_LEFT, DOWN_RIGHT};
+	int i;
+
+	i = 0;
+	while (i < 4)
+	{
+		if (rubik->cube[F][front_cubie[i]] == F &&
+			(rubik->cube[sides[i * 2]][side_cubies[i * 2]] != sides[i * 2] ||
+			rubik->cube[sides[(i * 2) + 1]][side_cubies[(i * 2) + 1]] != sides[(i * 2) + 1]))
+		{
+			add_move_by_side_number(rubik, sides[i * 2], -1);
+			add_move_by_side_number(rubik, B, -1);
+			add_move_by_side_number(rubik, sides[i * 2], 1);
+		}
+		i++;
+	}
+}
+
 void			align_back_cubie(t_cube *rubik, int j)
 {
 	int i;
@@ -153,6 +175,7 @@ void			solve_phase_2(t_cube *rubik)
 		align_bottom_row_front_cubie(rubik, 0);
 		align_bottom_row_right_cubie(rubik, 0);
 		move_unreachable_cubies(rubik);
+		move_wrong_place_cubie(rubik);
 		print_cube(rubik->cube);
 		print_moves(rubik);
 	}
