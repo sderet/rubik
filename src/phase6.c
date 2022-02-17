@@ -72,19 +72,26 @@ void			position_back_corners(t_cube *rubik)
 	while (i < 4)
 	{
 		after_rotation = get_position_turned(sides[i], 1, rubik->fb_order);
-		if (2 > (rubik->cube[B][cubies[i * 2]] == sides[i] ||
+		if (2 <= (rubik->cube[B][cubies[i * 2]] == sides[i] ||
 					rubik->cube[B][cubies[i * 2]] == after_rotation)
 				+ (rubik->cube[sides[i]][cubies[(i * 2) + 1]] == sides[i] ||
 					rubik->cube[sides[i]][cubies[(i * 2) + 1]] == after_rotation)
 				+ (rubik->cube[after_rotation][cubies[(i * 2) + 1]] == sides[i] ||
 					rubik->cube[after_rotation][cubies[(i * 2) + 1]] == after_rotation))
 		{
+			ft_putnbr((rubik->cube[B][cubies[i * 2]] == sides[i] ||
+					rubik->cube[B][cubies[i * 2]] == after_rotation)
+				+ (rubik->cube[sides[i]][cubies[(i * 2) + 1]] == sides[i] ||
+					rubik->cube[sides[i]][cubies[(i * 2) + 1]] == after_rotation)
+				+ (rubik->cube[after_rotation][cubies[(i * 2) + 1]] == sides[i] ||
+					rubik->cube[after_rotation][cubies[(i * 2) + 1]] == after_rotation));
+			ft_putchar('\n');
 			phase6_turns(rubik, i);
 			return ;
 		}
 		i++;
 	}
-	phase6_turns(rubik, i);
+	phase6_turns(rubik, 0);
 }
 
 void			solve_phase_6(t_cube *rubik)

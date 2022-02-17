@@ -144,14 +144,20 @@ void	add_move_by_side_number(t_cube *rubik, int move, int how_many)
 
 	if (how_many == 0 || how_many == 4 || how_many == -4)
 		return ;
-	strmove = ft_strjoin(ft_strsub(rubik->moves, move, 1), "");
+	tmp = ft_strsub(rubik->moves, move, 1);
+	strmove = ft_strjoin(tmp, "");
+	free(tmp);
 	tmp = strmove;
 	if (how_many == 2 || how_many == -2)
+	{
 		strmove = ft_strjoin(strmove, "2");
-	else if (how_many == 3 || how_many == -1)
-		strmove = ft_strjoin(strmove, "'");
-	if (how_many == 2 || how_many == 3 || how_many == -1)
 		free(tmp);
+	}
+	else if (how_many == 3 || how_many == -1)
+	{
+		strmove = ft_strjoin(strmove, "'");
+		free(tmp);
+	}
 	add_move(rubik, strmove);
 	free(strmove);
 }
