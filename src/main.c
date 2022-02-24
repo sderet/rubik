@@ -231,5 +231,6 @@ int main(int argc, char **argv)
 	solve_phase_4(rubik);
 	solve_phase_5(rubik);
 	solve_phase_6(rubik);
+	solve_phase_7(rubik);
 	//print_moves(rubik);
 }

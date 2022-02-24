@@ -45,15 +45,17 @@ int		is_phase_6_done(t_cube *rubik)
 void			phase6_turns(t_cube *rubik, int i)
 {
 	int	sides[4] = {U, R, D, L};
+	int next_side;
 	int after_rotation;
 
-	after_rotation = get_position_turned(sides[i], 2, rubik->fb_order);
+	next_side = get_position_turned(sides[i], 1, rubik->fb_order);
+	after_rotation = get_position_turned(next_side, 2, rubik->fb_order);
 	add_move_by_side_number(rubik, B, 1);
-	add_move_by_side_number(rubik, sides[i], 1);
+	add_move_by_side_number(rubik, next_side, 1);
 	add_move_by_side_number(rubik, B, -1);
 	add_move_by_side_number(rubik, after_rotation, -1);
 	add_move_by_side_number(rubik, B, 1);
-	add_move_by_side_number(rubik, sides[i], -1);
+	add_move_by_side_number(rubik, next_side, -1);
 	add_move_by_side_number(rubik, B, -1);
 	add_move_by_side_number(rubik, after_rotation, 1);
 }
@@ -79,19 +81,14 @@ void			position_back_corners(t_cube *rubik)
 				+ (rubik->cube[after_rotation][cubies[(i * 2) + 1]] == sides[i] ||
 					rubik->cube[after_rotation][cubies[(i * 2) + 1]] == after_rotation))
 		{
-			ft_putnbr((rubik->cube[B][cubies[i * 2]] == sides[i] ||
-					rubik->cube[B][cubies[i * 2]] == after_rotation)
-				+ (rubik->cube[sides[i]][cubies[(i * 2) + 1]] == sides[i] ||
-					rubik->cube[sides[i]][cubies[(i * 2) + 1]] == after_rotation)
-				+ (rubik->cube[after_rotation][cubies[(i * 2) + 1]] == sides[i] ||
-					rubik->cube[after_rotation][cubies[(i * 2) + 1]] == after_rotation));
-			ft_putchar('\n');
-			phase6_turns(rubik, i);
+			while (!is_phase_6_done(rubik))
+				phase6_turns(rubik, i);
 			return ;
 		}
 		i++;
 	}
-	phase6_turns(rubik, 0);
+	while (!is_phase_6_done(rubik) && i++ < 15)
+		phase6_turns(rubik, 0);
 }
 
 void			solve_phase_6(t_cube *rubik)
