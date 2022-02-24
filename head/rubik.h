@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:28 by sderet            #+#    #+#             */
-/*   Updated: 2022/01/14 20:12:59 by sderet           ###   ########.fr       */
+/*   Updated: 2022/02/24 14:41:33 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,7 @@ void			solve_phase_3(t_cube *rubik);
 void			solve_phase_4(t_cube *rubik);
 void			solve_phase_5(t_cube *rubik);
 void			solve_phase_6(t_cube *rubik);
+void			solve_phase_7(t_cube *rubik);
 
 
 #endif

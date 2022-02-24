@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   phase5.c                                           :+:      :+:    :+:   */
+/*   phase7.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/14 14:21:07 by sderet            #+#    #+#             */
-/*   Updated: 2022/01/14 20:44:08 by sderet           ###   ########.fr       */
+/*   Updated: 2022/02/24 17:48:38 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,19 +29,40 @@ int		is_phase_7_done(t_cube *rubik)
 		}
 		i++;
 	}
+	return (TRUE);
 }
 
-void			phase_7_turns(t_cube *rubik, int i)
+
+void			turn_back_corners(t_cube *rubik)
 {
+	int	sides[4] = {R, D, L, U};
+	int cubies[8] = {UP_LEFT, UP_RIGHT,
+					DOWN_LEFT, DOWN_RIGHT,
+					DOWN_RIGHT, DOWN_LEFT,
+					UP_RIGHT, UP_LEFT};
+	int i;
+
+	i = 0;
+	while (i < 4)
+	{
+		if (rubik->cube[B][cubies[i * 2]] != B)
+		{
+			while (rubik->cube[B][cubies[i * 2]] != B)
+				phase7_turns(rubik, i);
+			return ;
+		}
+		i++;
+	}
+	while (!is_phase_7_done(rubik) && i++ < 15)
+		phase7_turns(rubik, 0);
 }
 
 void			solve_phase_7(t_cube *rubik)
 {
 	int i = 0;
 
-	while (!is_phase_7_done(rubik) && i++ < 5)
+	while (!is_phase_7_done(rubik) && i++ < 1)
 	{
-		position_back_corners(rubik);
 		print_cube(rubik->cube);
 		print_moves(rubik);
 	}
