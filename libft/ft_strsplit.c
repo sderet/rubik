@@ -11,8 +11,9 @@
 /* ************************************************************************** */
 
 #include <stdlib.h>
+#include "libft.h"
 
-static int	nb_words(const char *str, char e)
+static int	nb_words_strsplit(const char *str, char e)
 {
 	int a;
 	int b;
@@ -36,7 +37,7 @@ static int	nb_words(const char *str, char e)
 	return (c);
 }
 
-static char	**nb_char(const char *str, int c, char **tab, char e)
+static char	**nb_char_strsplit(const char *str, int c, char **tab, char e)
 {
 	int a;
 	int b;
@@ -54,15 +55,16 @@ static char	**nb_char(const char *str, int c, char **tab, char e)
 			a++;
 			b++;
 		}
+		if (b > 0 && !(tab[d] = (char*)malloc(sizeof(char) * (b + 1))))
+			return (NULL);
 		if (b > 0)
-			if (!(tab[d] = (char*)malloc(sizeof(char) * (b + 1))))
-				return (NULL);
+			bzero(tab[d], sizeof(char) * (b + 1));
 		d++;
 	}
 	return (tab);
 }
 
-static char	**ist_tab(const char *str, char **tab, char e)
+static char	**ist_tab_strsplit(const char *str, char **tab, char e)
 {
 	int a;
 	int b;
@@ -97,14 +99,15 @@ char		**ft_strsplit(char const *s, char c)
 
 	if (s == 0)
 		return (NULL);
-	e = nb_words(s, c);
+	e = nb_words_strsplit
+(s, c);
 	tab = (char**)malloc(sizeof(char*) * (e + 1));
 	if (tab == 0)
 		return (NULL);
 	a = 0;
 	d = 0;
-	tab = nb_char(s, e, tab, c);
-	tab = ist_tab(s, tab, c);
+	tab = nb_char_strsplit(s, e, tab, c);
+	tab = ist_tab_strsplit(s, tab, c);
 	tab[e] = 0;
 	return (tab);
 }

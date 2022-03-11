@@ -93,19 +93,13 @@ void			position_back_corners(t_cube *rubik)
 
 void			solve_phase_6(t_cube *rubik)
 {
-	int i = 0;
-
-	while (!is_phase_6_done(rubik) && i++ < 5)
+	while (!is_phase_6_done(rubik))
 	{
 		position_back_corners(rubik);
-		print_cube(rubik->cube);
-		print_moves(rubik);
 	}
-	if (is_phase_6_done(rubik))
-		ft_putstr("phase 6 done\n");
-	else
+	if (!is_phase_6_done(rubik))
 	{
-		ft_putstr("phase 6 not done lol\n");
+		ft_putstr("phase 6 not done\n");
 		exit(EXIT_FAILURE);
 	}
 }

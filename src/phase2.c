@@ -167,23 +167,17 @@ void			align_bottom_row_right_cubie(t_cube *rubik, int j)
 
 void			solve_phase_2(t_cube *rubik)
 {
-	int i = 0;
-	
-	while (!is_phase_2_done(rubik->cube) && i++ < 10)
+	while (!is_phase_2_done(rubik->cube))
 	{
 		align_back_cubie(rubik, 0);
 		align_bottom_row_front_cubie(rubik, 0);
 		align_bottom_row_right_cubie(rubik, 0);
 		move_unreachable_cubies(rubik);
 		move_wrong_place_cubie(rubik);
-		print_cube(rubik->cube);
-		print_moves(rubik);
 	}
-	if (is_phase_2_done(rubik->cube))
-		ft_putstr("phase 2 done\n");
-	else
+	if (!is_phase_2_done(rubik->cube))
 	{
-		ft_putstr("phase 2 not done lol\n");
+		ft_putstr("phase 2 not done\n");
 		exit(EXIT_FAILURE);
 	}
 }

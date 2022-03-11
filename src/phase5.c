@@ -62,7 +62,6 @@ static void		back_edges_opposites(t_cube *rubik)
 		turned = get_position_turned(origin[i], -2, rubik->fb_order);
 		if (rubik->cube[origin[i]][exact_place[i]] == turned)
 		{
-			ft_putstr("deez");
 			turned = get_position_turned(origin[i], 1, rubik->fb_order);
 			add_move_by_side_number(rubik, turned, 1);
 			add_move_by_side_number(rubik, B, 1);
@@ -95,20 +94,14 @@ static void		back_edges_opposites(t_cube *rubik)
 
 void			solve_phase_5(t_cube *rubik)
 {
-	int i = 0;
-
-	while (!is_phase_5_done(rubik->cube) && i++ < 10)
+	while (!is_phase_5_done(rubik->cube))
 	{
 		back_edges(rubik);
 		back_edges_opposites(rubik);
-		print_cube(rubik->cube);
-		print_moves(rubik);
 	}
-	if (is_phase_5_done(rubik->cube))
-		ft_putstr("phase 5 done\n");
-	else
+	if (!is_phase_5_done(rubik->cube))
 	{
-		ft_putstr("phase 5 not done lol\n");
+		ft_putstr("phase 5 not done\n");
 		exit(EXIT_FAILURE);
 	}
 }

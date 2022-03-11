@@ -24,7 +24,6 @@ void	init_cube(t_cube *cube)
 		while (j < 9)
 		{
 			cube->cube[i][j] = i;
-			//cube->cube[i][j] = j;
 			j++;
 		}
 		i++;
@@ -43,7 +42,6 @@ void	print_cube(char cube[6][9])
 		j = 0;
 		while (j < 9)
 		{
-			//ft_putnbr(cube[i][j]);
 			ft_putchar(sides[(unsigned char)(cube[i][j])]);
 			if ((j + 1) % 3 == 0)
 				ft_putchar('\n');
@@ -65,6 +63,41 @@ void	print_moves(t_cube *rubik)
 		ft_putstr(rubik->move_list[i]);
 		ft_putchar(' ');
 		i++;
+	}
+	ft_putchar('\n');
+}
+
+void	print_concat_moves(t_cube *rubik)
+{
+	int i;
+	char current_move;
+	char amount_to_move;
+
+	i = 0;
+	while (i < rubik->move_list_size)
+	{
+		amount_to_move = 0;
+		current_move = rubik->move_list[i][0];
+		while (i < rubik->move_list_size && rubik->move_list[i][0] == current_move)
+		{
+			if (rubik->move_list[i][1] == '2')
+				amount_to_move += 2;
+			else if (rubik->move_list[i][1] == '\'')
+				amount_to_move += -1;
+			else
+				amount_to_move += 1;
+			i++;
+		}
+		if (amount_to_move != 0)
+		{
+			amount_to_move = amount_to_move % 4;
+			ft_putchar(current_move);
+			if (amount_to_move % 2 == 0)
+				ft_putchar('2');
+			if (amount_to_move == -1 || amount_to_move == 3)
+				ft_putchar('\'');
+			ft_putchar(' ');
+		}
 	}
 	ft_putchar('\n');
 }
@@ -141,7 +174,9 @@ void	add_move_by_side_number(t_cube *rubik, int move, int how_many)
 {
 	char *strmove;
 	char *tmp;
+	char move_final[3];
 
+	ft_bzero(move_final, sizeof(char) * 3);
 	if (how_many == 0 || how_many == 4 || how_many == -4)
 		return ;
 	tmp = ft_strsub(rubik->moves, move, 1);
@@ -158,11 +193,12 @@ void	add_move_by_side_number(t_cube *rubik, int move, int how_many)
 		strmove = ft_strjoin(strmove, "'");
 		free(tmp);
 	}
-	add_move(rubik, strmove);
+	ft_strcpy(move_final, strmove);
+	add_move(rubik, move_final);
 	free(strmove);
 }
 
-void	add_move(t_cube *rubik, char *move)
+void	add_move(t_cube *rubik, char move[3])
 {
 	int		reverse;
 	int		i;
@@ -180,8 +216,39 @@ void	add_move(t_cube *rubik, char *move)
 				(rubik->turning_functions[i]) (rubik, reverse);
 			}
 	}
-	ft_strncpy(rubik->move_list[rubik->move_list_size], move, 3);
+	ft_memcpy(rubik->move_list[rubik->move_list_size], move, sizeof(char) * 3);
 	rubik->move_list_size++;
+}
+
+int		verify_args(char **argv, t_cube *rubik)
+{
+	int i;
+	int j;
+	int is_valid;
+
+	i = 0;
+	while (argv[1][i])
+	{
+		is_valid = FALSE;
+		if (argv[1][i] == '2' ||
+			argv[1][i] == '\'' ||
+			argv[1][i] == ' ')
+			is_valid = TRUE;
+		else
+		{
+			j = 0;
+			while (j < 6)
+			{
+				if (argv[1][i] == rubik->moves[j])
+						is_valid = TRUE;
+				j++;
+			}
+		}
+		if (is_valid == FALSE)
+			return (FALSE);
+		i++;
+	}
+	return (TRUE);
 }
 
 void	check_args(char **argv, t_cube *rubik)
@@ -190,14 +257,21 @@ void	check_args(char **argv, t_cube *rubik)
 	int			i2;
 	char		**instructions;
 	int			reverse;
+	int			is_done;
+	int			error;
 
 	instructions = ft_strsplit(argv[1], ' ');
 	i = -1;
+	error = FALSE;
 	while (++i < (int)ft_strlistlen(instructions))
 	{
 		i2 = -1;
-		while(++i2 < 6)
-			if (instructions[i][0] == rubik->moves[i2])
+		is_done = FALSE;
+		if (ft_strlen(instructions[i]) > 2)
+			error = TRUE;
+		while(++i2 < 6 && error == FALSE)
+		{
+			if (is_done == FALSE && instructions[i][0] == rubik->moves[i2] && error == FALSE)
 			{
 				reverse = FALSE;
 				if (ft_strstr(instructions[i], "\'"))
@@ -206,15 +280,22 @@ void	check_args(char **argv, t_cube *rubik)
 					(rubik->turning_functions[i2]) (rubik, reverse);
 				(rubik->turning_functions[i2]) (rubik, reverse);
 				free(instructions[i]);
-				ft_putstr(instructions[i]);
-				ft_putchar('\n');
-				check_broken_cube(rubik);
+				is_done = TRUE;
 			}
+		}
+		if (is_done == FALSE)
+			error = TRUE;
+		if (error == TRUE)
+			free(instructions[i]);
 	}
 	free(instructions);
+	if (error == TRUE)
+	{
+		ft_putstr("Error: this move sequence is invalid.\n");
+		exit(EXIT_FAILURE);
+	}
 }
 
-//https://ruwix.com/the-rubiks-cube/how-to-solve-the-rubiks-cube-beginners-method/
 int main(int argc, char **argv)
 {
 	t_cube *rubik;
@@ -224,6 +305,8 @@ int main(int argc, char **argv)
 	rubik = (t_cube*)malloc(sizeof(t_cube));
 	init_cube(rubik);
 	init_misc(rubik);
+	if (!verify_args(argv, rubik))
+		return (put_error("Error: this move sequence is invalid.\n"));
 	check_args(argv, rubik);
 	solve_phase_1(rubik);
 	solve_phase_2(rubik);
@@ -232,5 +315,6 @@ int main(int argc, char **argv)
 	solve_phase_5(rubik);
 	solve_phase_6(rubik);
 	solve_phase_7(rubik);
-	//print_moves(rubik);
+	print_concat_moves(rubik);
+	free(rubik);
 }

@@ -11,12 +11,13 @@ size = args.len
 
 moves = ['U', 'D', 'L', 'R', 'F', 'B']
 modifiers = ["", '2', "'"]
-final_string = "\""
+#final_string = "\""
+final_string = ""
 
 for i in range(size):
   final_string = final_string + moves[random.randint(0, 5)] + modifiers[random.randint(0, 2)] + " "
 
-final_string = final_string + "\""
+#final_string = final_string + "\""
 
 f = open("shuffles.txt", "a")
 f.write(f"{final_string}\n\n")

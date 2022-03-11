@@ -138,22 +138,15 @@ static void		move_wrong_place_cubie(t_cube *rubik)
 
 void			solve_phase_1(t_cube *rubik)
 {
-	int i = 0;
-
-	print_cube(rubik->cube);
-    while (!is_phase_1_done(rubik->cube) && i++ < 10)
+    while (!is_phase_1_done(rubik->cube))
     {
 		align_edge_cubie(rubik);
 		move_wrong_place_cubie(rubik);
 		move_unreachable_cubie(rubik);
-		print_cube(rubik->cube);
-		print_moves(rubik);
     }
-	if (is_phase_1_done(rubik->cube))
-		ft_putstr("phase 1 done\n");
-	else
+	if (!is_phase_1_done(rubik->cube))
 	{
-		ft_putstr("phase 1 not done lol\n");
+		ft_putstr("phase 1 not done\n");
 		exit(EXIT_FAILURE);
 	}
 }

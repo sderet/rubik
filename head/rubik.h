@@ -49,7 +49,7 @@ typedef struct	s_cube
 	void	(*turning_functions[6]) (struct s_cube*, int);
 	char	moves[6];
 
-	char	move_list[300][3];
+	char	move_list[350][3];
 	int		move_list_size;
 
 	int		lr_order[4];
@@ -83,8 +83,6 @@ void			add_move(t_cube *rubik, char *move);
 
 void			print_cube(char cube[6][9]);
 void			print_moves(t_cube *rubik);
-
-void			check_broken_cube(t_cube *rubik);
 
 int				get_turn_direction(int origin, int destination, int order[4]);
 int				get_position_turned(int origin, int how_many, int order[4]);

@@ -49,19 +49,13 @@ static void		make_cross(t_cube *rubik)
 
 void			solve_phase_4(t_cube *rubik)
 {
-	int i = 0;
-
-	while (!is_phase_4_done(rubik->cube) && i++ < 10)
+	while (!is_phase_4_done(rubik->cube))
 	{
 		make_cross(rubik);
-		print_cube(rubik->cube);
-		print_moves(rubik);
 	}
-	if (is_phase_4_done(rubik->cube))
-		ft_putstr("phase 4 done\n");
-	else
+	if (!is_phase_4_done(rubik->cube))
 	{
-		ft_putstr("phase 4 not done lol\n");
+		ft_putstr("phase 4 not done\n");
 		exit(EXIT_FAILURE);
 	}
 }
