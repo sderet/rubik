@@ -1,4 +1,4 @@
-shuffle=`python3 shuffle_rubik.py -len 25`
+shuffle=`python3 shuffle_rubik.py -len 50`
 
 echo $shuffle
 

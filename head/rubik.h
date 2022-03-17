@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:28 by sderet            #+#    #+#             */
-/*   Updated: 2022/02/24 14:41:33 by sderet           ###   ########.fr       */
+/*   Updated: 2022/03/17 18:37:29 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,9 @@ typedef struct	s_cube
 	char	cube[6][9];
 	void	(*turning_functions[6]) (struct s_cube*, int);
 	char	moves[6];
+
+	int		stored_corner[3];
+	int		stored_side[2];
 
 	char	move_list[350][3];
 	int		move_list_size;

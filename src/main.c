@@ -6,7 +6,7 @@
 /*   By: sderet <sderet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/11/26 13:45:13 by sderet            #+#    #+#             */
-/*   Updated: 2022/01/14 20:12:52 by sderet           ###   ########.fr       */
+/*   Updated: 2022/03/17 16:55:13 by sderet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -296,6 +296,8 @@ void	check_args(char **argv, t_cube *rubik)
 	}
 }
 
+//https://www.youtube.com/watch?v=EVxOn0QVVoE
+//https://github.com/Wiston999/python-rubik/blob/master/rubik_solver/Solver/CFOP/F2LSolver.py
 int main(int argc, char **argv)
 {
 	t_cube *rubik;
@@ -309,12 +311,26 @@ int main(int argc, char **argv)
 		return (put_error("Error: this move sequence is invalid.\n"));
 	check_args(argv, rubik);
 	solve_phase_1(rubik);
+	ft_putnbr(rubik->move_list_size);
+	ft_putchar('\n');
 	solve_phase_2(rubik);
+	ft_putnbr(rubik->move_list_size);
+	ft_putchar('\n');
 	solve_phase_3(rubik);
+	ft_putnbr(rubik->move_list_size);
+	ft_putchar('\n');
 	solve_phase_4(rubik);
+	ft_putnbr(rubik->move_list_size);
+	ft_putchar('\n');
 	solve_phase_5(rubik);
+	ft_putnbr(rubik->move_list_size);
+	ft_putchar('\n');
 	solve_phase_6(rubik);
+	ft_putnbr(rubik->move_list_size);
+	ft_putchar('\n');
 	solve_phase_7(rubik);
+	ft_putnbr(rubik->move_list_size);
+	ft_putchar('\n');
 	print_concat_moves(rubik);
 	free(rubik);
 }
