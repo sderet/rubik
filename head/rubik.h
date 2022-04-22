@@ -60,11 +60,12 @@ typedef struct	s_cube
 	int		fb_order[4];
 }				t_cube;
 
-typedef struct	s_coord
+typedef struct	s_rel_cubie
 {
+	int		start;
 	int		face;
-	int		cube;
-}				t_coord;
+	int		cubie;
+}				t_rel_cubie;
 
 void			get_row(char face[9], int index, char *row);
 void			get_col(char face[9], int index, char *col);
