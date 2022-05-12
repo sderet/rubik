@@ -104,5 +104,6 @@ void			solve_phase_5(t_cube *rubik);
 void			solve_phase_6(t_cube *rubik);
 void			solve_phase_7(t_cube *rubik);
 
+void			solve_f2l(t_cube *rubik);
 
 #endif

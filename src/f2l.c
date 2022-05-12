@@ -12,6 +12,98 @@
 
 #include "../head/rubik.h"
 
+int u[3] = {0, 3, 6};
+int r[3] = {0, 1, 2};
+int d[3] = {2, 5, 8};
+int l[3] = {6, 7, 8};
+
+// represents which cubies will be on the right of any one side
+// (going by fb order)
+
+int current_side_cubies[4][3] = {
+	{2, 5, 8},
+	{6, 7, 8},
+	{0, 3, 6},
+	{0, 1, 2} };
+
+// represents which cubies will be on the left of any one side
+// (going by fb order)
+
+int next_side_cubies[4][3] = {
+	{0, 3, 6},
+	{0, 1, 2},
+	{2, 5, 8},
+	{6, 7, 8} };
+
+// represents the cubies on the back for any one side
+// (from left to right, top to bottom)
+// (going by fb order)
+
+int back_cubies[4][9] = {
+	{8, 7, 6, 5, 4, 3, 2, 1, 0},
+	{2, 5, 8, 1, 4, 7, 0, 3, 6},
+	{0, 1, 2, 3, 4, 5, 6, 7, 8},
+	{6, 3, 0, 7, 4, 1, 8, 5, 2} };
+
+int front_corners[4] = {
+	2,
+	8,
+	6,
+	0 };
+
+int		check_current_state(t_cube *rubik) {
+	int i;
+	int j;
+	int current_side;
+	int next_side;
+
+	int number_of_matches;
+
+	i = 0;
+	while (i < 4)
+	{
+		current_side = rubik->fb_order[i];
+		next_side = (i == 3 ? rubik->fb_order[0] : rubik->fb_order[i + 1]);
+		j = 0;
+		number_of_matches = 0;
+		while (j < 2 && number_of_matches < 3)
+		{
+			number_of_matches = ((rubik->cube[current_side][current_side_cubies[current_side][j * 2]] == current_side ||
+								rubik->cube[current_side][current_side_cubies[current_side][j * 2]] == next_side ||
+								rubik->cube[current_side][current_side_cubies[current_side][j * 2]] == F) +
+								(rubik->cube[next_side][next_side_cubies[next_side][j * 2]] == current_side ||
+								rubik->cube[next_side][next_side_cubies[next_side][j * 2]] == next_side ||
+								rubik->cube[next_side][next_side_cubies[next_side][j * 2]] == F) +
+								(j == 0 ? rubik->cube[B][back_cubies[current_side][8]] == current_side ||
+								rubik->cube[B][back_cubies[current_side][8]] == next_side ||
+								rubik->cube[B][back_cubies[current_side][8]] == F :
+								rubik->cube[F][front_corners[current_side]] == current_side ||
+								rubik->cube[F][front_corners[current_side]] == next_side ||
+								rubik->cube[F][front_corners[current_side]] == F)
+								);
+			j++;
+		}
+		if (number_of_matches == 3)
+		{
+			ft_putstr("here we go:");
+			ft_putnbr(current_side);
+			ft_putstr("\n");
+			ft_putnbr(next_side);
+			ft_putstr("\n");
+			ft_putnbr(j);
+			ft_putstr("\n");
+			ft_putnbr(rubik->cube[F][front_corners[current_side]]);
+			ft_putstr("\n");
+			ft_putnbr(rubik->cube[next_side][next_side_cubies[next_side][0]]);
+			ft_putstr("\n");
+			ft_putnbr(rubik->cube[current_side][current_side_cubies[current_side][0]]);
+			ft_putstr("\n");
+		}
+		i++;
+	}
+	return (0);
+}
+
 int		is_f2l_done(char cube[6][9])
 {
 	int i;
@@ -64,26 +156,29 @@ void			get_corner(t_cube *rubik, int i)
 	rubik->stored_corner[2] = rubik->cube[B][cubies[i * 2]];
 }
 
-int				find_corresponding_side(t_cube *rubik, int i)
-{
-	int	sides[4] = {U, R, D, L};
-	int cubies[8] = {UP, UP,
-					MIDDLE_LEFT, MIDDLE_RIGHT,
-					DOWN, DOWN,
-					MIDDLE_RIGHT, MIDDLE_LEFT};
-	int i;
-
-	i = 0;
-	while (i < 4)
-	{
-		if (rubik->cube[sides[i]][cubies[i * 2]] == rubik->stored_corner[0])
-		i++;
-	}
-}
+//int				find_corresponding_side(t_cube *rubik, int i)
+//{
+//	int	sides[4] = {U, R, D, L};
+//	int cubies[8] = {UP, UP,
+//					MIDDLE_LEFT, MIDDLE_RIGHT,
+//					DOWN, DOWN,
+//					MIDDLE_RIGHT, MIDDLE_LEFT};
+//	int i;
+//
+//	i = 0;
+//	while (i < 4)
+//	{
+//		if (rubik->cube[sides[i]][cubies[i * 2]] == rubik->stored_corner[0])
+//		i++;
+//	}
+//}
 
 void			solve_f2l(t_cube *rubik)
 {
 	int	back_corner;
+
+	check_current_state(rubik);
+	return ;
 	while (!is_f2l_done(rubik->cube))
 	{
 		back_corner = find_back_corner(rubik);
