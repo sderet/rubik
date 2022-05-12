@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../head/rubik.h"
+#include <stdio.h>
 
 int u[3] = {0, 3, 6};
 int r[3] = {0, 1, 2};
@@ -74,30 +75,23 @@ int		check_current_state(t_cube *rubik) {
 								(rubik->cube[next_side][next_side_cubies[next_side][j * 2]] == current_side ||
 								rubik->cube[next_side][next_side_cubies[next_side][j * 2]] == next_side ||
 								rubik->cube[next_side][next_side_cubies[next_side][j * 2]] == F) +
-								(j == 0 ? rubik->cube[B][back_cubies[current_side][8]] == current_side ||
-								rubik->cube[B][back_cubies[current_side][8]] == next_side ||
-								rubik->cube[B][back_cubies[current_side][8]] == F :
-								rubik->cube[F][front_corners[current_side]] == current_side ||
-								rubik->cube[F][front_corners[current_side]] == next_side ||
-								rubik->cube[F][front_corners[current_side]] == F)
+								(j == 0 ? rubik->cube[B][back_cubies[i][8]] == current_side ||
+								rubik->cube[B][back_cubies[i][8]] == next_side ||
+								rubik->cube[B][back_cubies[i][8]] == F :
+								rubik->cube[F][front_corners[i]] == current_side ||
+								rubik->cube[F][front_corners[i]] == next_side ||
+								rubik->cube[F][front_corners[i]] == F)
 								);
 			j++;
 		}
 		if (number_of_matches == 3)
 		{
-			ft_putstr("here we go:");
-			ft_putnbr(current_side);
-			ft_putstr("\n");
-			ft_putnbr(next_side);
-			ft_putstr("\n");
-			ft_putnbr(j);
-			ft_putstr("\n");
-			ft_putnbr(rubik->cube[F][front_corners[current_side]]);
-			ft_putstr("\n");
-			ft_putnbr(rubik->cube[next_side][next_side_cubies[next_side][0]]);
-			ft_putstr("\n");
-			ft_putnbr(rubik->cube[current_side][current_side_cubies[current_side][0]]);
-			ft_putstr("\n");
+			printf("current side: %d\n", current_side);
+			printf("next side: %d\n", next_side);
+			printf("updown: %d\n", j);
+			printf("F corner: %d\n", rubik->cube[F][front_corners[i]]);
+			printf("next corner: %d\n", rubik->cube[next_side][next_side_cubies[next_side][0]]);
+			printf("current corner: %d\n", rubik->cube[current_side][current_side_cubies[current_side][0]]);
 		}
 		i++;
 	}
