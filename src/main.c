@@ -313,6 +313,8 @@ int main(int argc, char **argv)
 	solve_phase_1(rubik);
 	ft_putnbr(rubik->move_list_size);
 	ft_putchar('\n');
+	print_cube(rubik->cube);
+	print_concat_moves(rubik);
 	solve_f2l(rubik);
 	//solve_phase_2(rubik);
 	//ft_putnbr(rubik->move_list_size);
@@ -332,7 +334,5 @@ int main(int argc, char **argv)
 	//solve_phase_7(rubik);
 	//ft_putnbr(rubik->move_list_size);
 	//ft_putchar('\n');
-	print_cube(rubik->cube);
-	print_concat_moves(rubik);
 	free(rubik);
 }

@@ -23,8 +23,8 @@ int l[3] = {6, 7, 8};
 
 int current_side_cubies[4][3] = {
 	{2, 5, 8},
-	{6, 7, 8},
-	{0, 3, 6},
+	{8, 7, 6},
+	{6, 3, 0},
 	{0, 1, 2} };
 
 // represents which cubies will be on the left of any one side
@@ -32,8 +32,8 @@ int current_side_cubies[4][3] = {
 
 int next_side_cubies[4][3] = {
 	{0, 3, 6},
-	{0, 1, 2},
-	{2, 5, 8},
+	{2, 1, 0},
+	{8, 5, 2},
 	{6, 7, 8} };
 
 // represents the cubies on the back for any one side
@@ -69,12 +69,12 @@ int		check_current_state(t_cube *rubik) {
 		number_of_matches = 0;
 		while (j < 2 && number_of_matches < 3)
 		{
-			number_of_matches = ((rubik->cube[current_side][current_side_cubies[current_side][j * 2]] == current_side ||
-								rubik->cube[current_side][current_side_cubies[current_side][j * 2]] == next_side ||
-								rubik->cube[current_side][current_side_cubies[current_side][j * 2]] == F) +
-								(rubik->cube[next_side][next_side_cubies[next_side][j * 2]] == current_side ||
-								rubik->cube[next_side][next_side_cubies[next_side][j * 2]] == next_side ||
-								rubik->cube[next_side][next_side_cubies[next_side][j * 2]] == F) +
+			number_of_matches = ((rubik->cube[current_side][current_side_cubies[i][j * 2]] == current_side ||
+								rubik->cube[current_side][current_side_cubies[i][j * 2]] == next_side ||
+								rubik->cube[current_side][current_side_cubies[i][j * 2]] == F) +
+								(rubik->cube[next_side][next_side_cubies[i == 3 ? 0 : i + 1][j * 2]] == current_side ||
+								rubik->cube[next_side][next_side_cubies[i == 3 ? 0 : i + 1][j * 2]] == next_side ||
+								rubik->cube[next_side][next_side_cubies[i == 3 ? 0 : i + 1][j * 2]] == F) +
 								(j == 0 ? rubik->cube[B][back_cubies[i][8]] == current_side ||
 								rubik->cube[B][back_cubies[i][8]] == next_side ||
 								rubik->cube[B][back_cubies[i][8]] == F :
@@ -86,19 +86,20 @@ int		check_current_state(t_cube *rubik) {
 		}
 		if (number_of_matches == 3)
 		{
+			printf("numbers: %d %d %d\n", current_side, next_side, i);
 			printf("current side: %d\n", current_side);
 			printf("next side: %d\n", next_side);
 			printf("updown: %d\n", j);
-			printf("F corner: %d\n", rubik->cube[F][front_corners[i]]);
-			printf("next corner: %d\n", rubik->cube[next_side][next_side_cubies[next_side][j == 2 ? j : 0]]);
-			printf("current corner: %d\n", rubik->cube[current_side][current_side_cubies[current_side][j == 2 ? j : 0]]);
-			printf("%d\n", (rubik->cube[current_side][current_side_cubies[current_side][j == 2 ? j : 0]] == current_side ||
-								rubik->cube[current_side][current_side_cubies[current_side][j == 2 ? j : 0]] == next_side ||
-								rubik->cube[current_side][current_side_cubies[current_side][j == 2 ? j : 0]] == F));
-			printf("%d\n", (rubik->cube[next_side][next_side_cubies[next_side][j == 2 ? j : 0]] == current_side ||
-								rubik->cube[next_side][next_side_cubies[next_side][j == 2 ? j : 0]] == next_side ||
-								rubik->cube[next_side][next_side_cubies[next_side][j == 2 ? j : 0]] == F));
-			printf("%d\n", (j == 1 ? rubik->cube[B][back_cubies[i][8]] == current_side ||
+			printf("F/B corner: %d\n", j < 2 ? rubik->cube[B][back_cubies[i][8]] : rubik->cube[F][front_corners[i]]);
+			printf("current corner: %d\n", rubik->cube[current_side][current_side_cubies[i][j == 2 ? j : 0]]);
+			printf("next corner: %d\n", rubik->cube[next_side][next_side_cubies[i == 3 ? 0 : i + 1][j == 2 ? j : 0]]);
+			printf("%d\n", (rubik->cube[current_side][current_side_cubies[i][j == 2 ? j : 0]] == current_side ||
+								rubik->cube[current_side][current_side_cubies[i][j == 2 ? j : 0]] == next_side ||
+								rubik->cube[current_side][current_side_cubies[i][j == 2 ? j : 0]] == F));
+			printf("%d\n", (rubik->cube[next_side][next_side_cubies[i == 3 ? 0 : i + 1][j == 2 ? j : 0]] == current_side ||
+								rubik->cube[next_side][next_side_cubies[i == 3 ? 0 : i + 1][j == 2 ? j : 0]] == next_side ||
+								rubik->cube[next_side][next_side_cubies[i == 3 ? 0 : i + 1][j == 2 ? j : 0]] == F));
+			printf("%d\n", (j < 2 ? rubik->cube[B][back_cubies[i][8]] == current_side ||
 								rubik->cube[B][back_cubies[i][8]] == next_side ||
 								rubik->cube[B][back_cubies[i][8]] == F :
 								rubik->cube[F][front_corners[i]] == current_side ||
