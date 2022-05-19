@@ -58,6 +58,8 @@ typedef struct	s_cube
 	int		lr_order[4];
 	int		ud_order[4];
 	int		fb_order[4];
+
+	int		corner[2];
 }				t_cube;
 
 typedef struct	s_rel_cubie
