@@ -49,9 +49,6 @@ typedef struct	s_cube
 	void	(*turning_functions[6]) (struct s_cube*, int);
 	char	moves[6];
 
-	int		stored_corner[3];
-	int		stored_side[2];
-
 	char	move_list[350][3];
 	int		move_list_size;
 
@@ -60,6 +57,7 @@ typedef struct	s_cube
 	int		fb_order[4];
 
 	int		corner[2];
+	int		side[2];
 }				t_cube;
 
 typedef struct	s_rel_cubie
