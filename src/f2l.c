@@ -191,27 +191,6 @@ void		get_side_cubie(t_cube *rubik, int initial_side) {
 	}
 }
 
-//corner facing current/next/down
-//side facing current/next
-//side's side
-char	moves_backcorner_backside[3][2][4][10][3] = {
-
-};
-
-//corner facing current/next/down
-//side facing current/next
-char	moves_backcorner_sideside[3][2][10][3] = {
-
-};
-
-char	moves_frontcorner_backside[10][3] = {
-
-};
-
-char	moves_frontcorner_sideside[10][3] = {
-
-};
-
 void		execute_f2l(t_cube *rubik, int initial_side) {
 	int is_corner_back;
 	int is_side_back;
@@ -228,7 +207,7 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		//if corner facing current
 		if (rubik->cube[initial_side][current_side_cubies[rubik->corner[0]][rubik->corner[1] * 2]] == initial_side)
 		{
-			//if side facing current
+			//if side facing outside
 			current_side = rubik->fb_order[rubik->side[0]];
 			if (rubik->cube[current_side][current_side_side_cubies[i]] == initial_side)
 			{
