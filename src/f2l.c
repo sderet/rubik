@@ -208,13 +208,14 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		current_corner = rubik->fb_order[rubik->corner[0]];
 		if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == F)
 		{
-			printf("gamer\n");
-			printf("numbers: %d %d\n", current_corner, rubik->corner[0]);
-			printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 			//if side's current_side facing outside
 			current_side = rubik->fb_order[rubik->side[0]];
+			printf("gamer\n");
+			printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
+			printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
 			{
+				printf("we did it\n");
 				//4 sides (use an array there probably?)
 			}
 			//if side facing next
