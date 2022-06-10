@@ -235,6 +235,7 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			current_side = rubik->fb_order[rubik->side[0]];
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
 			{
+				printf("F facing forward, side facing outside\n");
 				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
 				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 				current = current_corner;
