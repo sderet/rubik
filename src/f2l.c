@@ -238,7 +238,7 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			//if side's current side facing outside (and not back)
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
 			{
-				printf("F facing forward, side facing back\n");
+				printf("F facing current, side facing outside\n");
 				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
 				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 				current = current_corner;
@@ -286,7 +286,7 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			//if side's next side facing outside
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == next_initial_side)
 			{
-				printf("F facing forward, side facing outside\n");
+				printf("F facing current, side facing back\n");
 				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
 				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 				current = current_corner;
@@ -334,22 +334,132 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		//if corner F facing next
 		if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == current_corner)
 		{
+			current_side = rubik->fb_order[rubik->side[0]];
 			//if side's current side facing outside (and not back)
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
 			{
-				//4 sides
+				printf("F facing next, side facing outside\n");
+				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
+				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
+				current = current_corner;
+				next = get_position_turned(current_corner, 1, rubik->fb_order);
+				opposite = get_position_turned(current_corner, 2, rubik->fb_order);
+				previous = get_position_turned(current_corner, -1, rubik->fb_order);
+
+				int positions_list[4] = {current, next, opposite, previous};
+				int moves_list[4][17] = {
+					{0},
+					{0},
+					{0},
+					{0}
+				};
+
+				// F       R'    F'       R
+				// current next' current' next
+				
+				// R    U' R'    U2 F'       U' F
+				// next B' next' B2 current' B' current
+
+				// R'    F       R    F'
+				// next' current next current'
+				
+				// y' U R'       U' R       U2 R'       U R
+				//    B current' B' current B2 current' B current
+
+				i = 0;
+				while (i < 4)
+				{
+					if (positions_list[i] == current_side)
+					{
+						j = 0;
+						while (j < moves_list[i][0])
+						{
+							add_move_by_side_number(rubik, moves_list[i][(j * 2) + 1], moves_list[i][(j * 2) + 2]);
+							j++;
+						}
+					}
+					i++;
+				}
 			}
 			//if side's next side facing outside
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == next_initial_side)
 			{
-				//4 sides
+				// R'       U2 R2    U R2    U R
+				// next' B2 next2 B next2 B next
+				
+				// U' R    U' R'    U R    U R'
+				// B' next B' next' B next B next'
+
+				// R    U R'
+				// next B next'
+				
+				// U' R    U R'    U R    U R'
+				// B' next B next' B next B next'
 			}
 		}
 		//if corner F facing down
+		if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == next_initial_side)
+		{
+			current_side = rubik->fb_order[rubik->side[0]];
 			//if side's current side facing outside (and not back)
-				//4 sides
+			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
+			{
+/**
+ *	U = B
+ *	D = F
+ *	F = current side
+ *	R = next side
+ *	B = current side's opposite
+ *	L = previous side
+ *
+ *	d = B -> everything - 1
+ *	u = F -> everything + 1
+ *
+ *  y = everything + 1
+**/
+
+				// y' R' U2 R U R' U' R
+				// 
+				
+				// y' U2 R2 U2 R U R' U R2
+				// 
+
+				// y' R' U R U2 R' U' R
+				// 
+				
+				// y' U' R' U2 R U' R' U R
+				// 
+			}
 			//if side's next side facing outside
-				//4 sides
+			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == next_initial_side)
+			{
+/**
+ *	U = B
+ *	D = F
+ *	F = current side
+ *	R = next side
+ *	B = current side's opposite
+ *	L = previous side
+ *
+ *	d = B -> everything - 1
+ *	u = F -> everything + 1
+ *
+ *  y = everything + 1
+**/
+
+				// U2 R2 U2 R' U' R U' R2
+				// 
+								
+				// R U2 R' U' R U R'
+				// 
+
+				// U R U2 R2 F R F'
+				// 
+								
+				// U2 R U R' U R U' R'
+				// 
+			}
+		}
 	}
 }
 
