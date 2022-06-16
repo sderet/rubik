@@ -434,6 +434,21 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			//if side's current side facing outside (and not back)
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
 			{
+				printf("F facing down, side facing outside\n");
+				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
+				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
+				current = current_corner;
+				next = get_position_turned(current_corner, 1, rubik->fb_order);
+				opposite = get_position_turned(current_corner, 2, rubik->fb_order);
+				previous = get_position_turned(current_corner, -1, rubik->fb_order);
+
+				int positions_list[4] = {current, next, opposite, previous};
+				int moves_list[4][17] = {
+					{7, current, -1, B, 2, current, 1, B, 1, current, -1, B, -1, current, 1},
+					{8, B, 2, current, 2, B, 2, current, 1, B, 1, current, -1, B, 1, current, 2},
+					{7, current, -1, B, 1, current, 1, B, 2, current, -1, B, -1, current, 1},
+					{8, B, -1, current, -1, B, 2, current, 1, B, -1, current, -1, B, 1, current, 1}
+				};
 				// y' R'       U2 R       U R'       U' R
 				//    current' B2 current B current' B' current
 				
@@ -445,10 +460,40 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 
 				// y' U' R'       U2 R       U' R'       U R
 				//    B' current' B2 current B' current' B current
+
+				i = 0;
+				while (i < 4)
+				{
+					if (positions_list[i] == current_side)
+					{
+						j = 0;
+						while (j < moves_list[i][0])
+						{
+							add_move_by_side_number(rubik, moves_list[i][(j * 2) + 1], moves_list[i][(j * 2) + 2]);
+							j++;
+						}
+					}
+					i++;
+				}
 			}
 			//if side's next side facing outside
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == next_initial_side)
 			{
+				printf("F facing down, side facing up\n");
+				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
+				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
+				current = current_corner;
+				next = get_position_turned(current_corner, 1, rubik->fb_order);
+				opposite = get_position_turned(current_corner, 2, rubik->fb_order);
+				previous = get_position_turned(current_corner, -1, rubik->fb_order);
+
+				int positions_list[4] = {current, next, opposite, previous};
+				int moves_list[4][17] = {
+					{8, B, 2, next, 2, B, 2, next, -1, B, -1, next, 1, B, -1, next, 2},
+					{7, next, 1, B, 2, next, -1, B, -1, next, 1, B, 1, next, -1},
+					{7, B, 1, next, 1 ,B, 2, next, 2, current, 1, next, 1, current, -1},
+					{8, B, 2, next, 1, B, 1, next, -1, B, 1, next, 1, B, -1, next, -1}
+				};
 				// U2 R2    U2 R'    U' R    U' R2
 				// B2 next2 B2 next' B' next B' next2
 								
@@ -462,6 +507,11 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 				// B2 next B next' B next B' next'
 			}
 		}
+	}
+	//if corner = back and side = back
+	else if (is_corner_back == FALSE && is_side_back == TRUE)
+	{
+		
 	}
 }
 
