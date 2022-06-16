@@ -348,10 +348,10 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 
 				int positions_list[4] = {current, next, opposite, previous};
 				int moves_list[4][17] = {
-					{0},
-					{0},
-					{0},
-					{0}
+					{4, F, 1, R, -1, F, -1, R, 1},
+					{7, R, 1, U, -1, R, -1, U, 2, F, -1, U, -1, F},
+					{4, R, -1, F, 1, R, 1, F, -1},
+					{8, B, 1, current, -1, B, -1, current, 1, B, 2, current, -1, B, 1, current, 1}
 				};
 
 				// F       R'    F'       R
@@ -384,7 +384,22 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			//if side's next side facing outside
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == next_initial_side)
 			{
-				// R'       U2 R2    U R2    U R
+				printf("F facing next, side facing up\n");
+				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
+				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
+				current = current_corner;
+				next = get_position_turned(current_corner, 1, rubik->fb_order);
+				opposite = get_position_turned(current_corner, 2, rubik->fb_order);
+				previous = get_position_turned(current_corner, -1, rubik->fb_order);
+
+				int positions_list[4] = {current, next, opposite, previous};
+				int moves_list[4][17] = {
+					{7, next, -1, B, 2, next, 2, B, 1, next, 2, B, 1, next, 1},
+					{8, B, -1, next, 1, B, -1, next, -1, B, 1, next, 1, B, 1, next, -1},
+					{3, next, 1, B, 1, next, -1},
+					{8, B, -1, next, 1, B, 1, next, -1, B, 1, next, 1, B, 1, next -1}
+				};
+				// R'    U2 R2    U R2    U R
 				// next' B2 next2 B next2 B next
 				
 				// U' R    U' R'    U R    U R'
@@ -395,6 +410,21 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 				
 				// U' R    U R'    U R    U R'
 				// B' next B next' B next B next'
+
+				i = 0;
+				while (i < 4)
+				{
+					if (positions_list[i] == current_side)
+					{
+						j = 0;
+						while (j < moves_list[i][0])
+						{
+							add_move_by_side_number(rubik, moves_list[i][(j * 2) + 1], moves_list[i][(j * 2) + 2]);
+							j++;
+						}
+					}
+					i++;
+				}
 			}
 		}
 		//if corner F facing down
@@ -419,31 +449,17 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			//if side's next side facing outside
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == next_initial_side)
 			{
-/**
- *	U = B
- *	D = F
- *	F = current side
- *	R = next side
- *	B = current side's opposite
- *	L = previous side
- *
- *	d = B -> everything - 1
- *	u = F -> everything + 1
- *
- *  y = everything + 1
-**/
-
-				// U2 R2 U2 R' U' R U' R2
-				// 
+				// U2 R2    U2 R'    U' R    U' R2
+				// B2 next2 B2 next' B' next B' next2
 								
-				// R U2 R' U' R U R'
-				// 
+				// R    U2 R'    U' R    U R'
+				// next B2 next' B' next B next'
 
-				// U R U2 R2 F R F'
-				// 
+				// U R    U2 R2    F       R    F'
+				// B next B2 next2 current next current'
 								
-				// U2 R U R' U R U' R'
-				// 
+				// U2 R    U R'    U R    U' R'
+				// B2 next B next' B next B' next'
 			}
 		}
 	}
