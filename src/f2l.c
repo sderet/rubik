@@ -404,31 +404,17 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			//if side's current side facing outside (and not back)
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
 			{
-/**
- *	U = B
- *	D = F
- *	F = current side
- *	R = next side
- *	B = current side's opposite
- *	L = previous side
- *
- *	d = B -> everything - 1
- *	u = F -> everything + 1
- *
- *  y = everything + 1
-**/
-
-				// y' R' U2 R U R' U' R
-				// 
+				// y' R'       U2 R       U R'       U' R
+				//    current' B2 current B current' B' current
 				
-				// y' U2 R2 U2 R U R' U R2
-				// 
+				// y' U2 R2       U2 R       U R'       U R2
+				//    B2 current2 B2 current B current' B current2
 
-				// y' R' U R U2 R' U' R
-				// 
-				
-				// y' U' R' U2 R U' R' U R
-				// 
+				// y' R'       U R       U2 R'       U' R
+				//    current' B current B2 current' B' current
+
+				// y' U' R'       U2 R       U' R'       U R
+				//    B' current' B2 current B' current' B current
 			}
 			//if side's next side facing outside
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == next_initial_side)
