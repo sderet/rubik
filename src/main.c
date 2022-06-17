@@ -316,7 +316,7 @@ int main(int argc, char **argv)
 	print_cube(rubik->cube);
 	print_concat_moves(rubik);
 	solve_f2l(rubik);
-	//print_cube(rubik->cube);
+	print_cube(rubik->cube);
 	//solve_phase_2(rubik);
 	//ft_putnbr(rubik->move_list_size);
 	//ft_putchar('\n');
