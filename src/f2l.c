@@ -190,7 +190,8 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 	is_side_back = rubik->side[1];
 	next_initial_side = get_position_turned(initial_side, 1, rubik->fb_order);
 	printf("f2l can be executed!\n");
-	printf("%d %d\n", is_corner_back, is_side_back);
+	printf("initial side: %d, current corner: %d, current side: %d, corner[0]: %d, side[0]: %d\n", initial_side, current_corner, current_side, rubik->corner[0], rubik->side[0]);
+	printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 	//if corner = back and side = back
 	if (is_corner_back == TRUE && is_side_back == TRUE)
 	{
@@ -198,7 +199,6 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		//if corner F facing current front
 		if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == F)
 		{
-			current_side = rubik->fb_order[rubik->side[0]];
 			//if side's current side facing outside (and not back)
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
 			{
@@ -290,13 +290,10 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		//if corner F facing next
 		else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == current_corner)
 		{
-			current_side = rubik->fb_order[rubik->side[0]];
 			//if side's current side facing outside (and not back)
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
 			{
 				printf("F facing next, side facing outside\n");
-				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
-				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 
 				int positions_list[4] = {current, next, opposite, previous};
 				int moves_list[4][17] = {
@@ -337,8 +334,6 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			else if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == next_initial_side)
 			{
 				printf("F facing next, side facing up\n");
-				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
-				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 
 				int positions_list[4] = {current, next, opposite, previous};
 				int moves_list[4][17] = {
@@ -378,13 +373,10 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		//if corner F facing back
 		else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == next_initial_side)
 		{
-			current_side = rubik->fb_order[rubik->side[0]];
 			//if side's current side facing outside (and not back)
 			if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == initial_side)
 			{
 				printf("F facing down, side facing outside\n");
-				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
-				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 
 				int positions_list[4] = {current, next, opposite, previous};
 				int moves_list[4][17] = {
@@ -424,8 +416,6 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			else if (rubik->cube[current_side][current_side_side_cubies[rubik->side[0]]] == next_initial_side)
 			{
 				printf("F facing down, side facing up\n");
-				printf("numbers: %d %d %d %d\n", current_corner, current_side, rubik->corner[0], rubik->side[0]);
-				printf("current corner: %d\n", rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]]);
 
 				int positions_list[4] = {current, next, opposite, previous};
 				int moves_list[4][17] = {
@@ -560,8 +550,9 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		printf("corner back, side front\n");
 		if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == F)
 		{
-			if (rubik->cube[current_corner][current_side_cubies[rubik->corner[1]][0]] == initial_side)
+			if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == initial_side)
 			{
+				printf("corner F, side current\n");
 				int moves_list[17] = {
 					8, B, -1, next, 1, B, -1, next, -1, B, 2, next, 1, B, -1, next, -1
 				};
@@ -576,8 +567,9 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 					j++;
 				}
 			}
-			else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[1]][0]] == next_initial_side)
+			else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == next_initial_side)
 			{
+				printf("corner F, side next\n");
 				int moves_list[17] = {
 					8, B, -1, next, 1, B, 1, next, -1, B, 1, current, -1, B, -1, current, 1
 				};
@@ -591,13 +583,13 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 					add_move_by_side_number(rubik, moves_list[(j * 2) + 1], moves_list[(j * 2) + 2]);
 					j++;
 				}
-
 			}
 		}
 		else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == initial_side)
 		{
-			if (rubik->cube[current_corner][current_side_cubies[rubik->corner[1]][0]] == initial_side)
+			if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == initial_side)
 			{
+				printf("corner current, side current\n");
 				int moves_list[17] = {
 					8, B, 1, next, 1, B, 1, next, -1, B, 2, next, 1, B, 1, next, -1
 				};
@@ -612,8 +604,9 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 					j++;
 				}
 			}
-			else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[1]][0]] == next_initial_side)
+			else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == next_initial_side)
 			{
+				printf("corner current, side next\n");
 				int moves_list[17] = {
 					8, B, 1, current, -1, B, -1, current, 1, B, -1, next, 1, B, 1, next, -1
 				};
@@ -631,8 +624,9 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		}
 		else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == next_initial_side)
 		{
-			if (rubik->cube[current_corner][current_side_cubies[rubik->corner[1]][0]] == initial_side)
+			if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == initial_side)
 			{
+				printf("corner next, side current\n");
 				int moves_list[23] = {
 					11, next, 1, B, 1, next, -1, B, -1, next, 1 ,B, 1, next, -1, B, -1, next, 1, B, 1, next, -1
 				};
@@ -645,8 +639,9 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 					j++;
 				}
 			}
-			else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[1]][0]] == next_initial_side)
+			else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == next_initial_side)
 			{
+				printf("corner next, side next\n");
 				int moves_list[17] = {
 					7, next, 1, B, -1, next, -1, B, 1, current, -1, B, 1, current, 1
 				};
@@ -659,6 +654,8 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 					j++;
 				}
 			}
+			else
+				printf("ermh... what the deuce3?\n");
 		}
 	}
 	else if (is_corner_back == FALSE && is_side_back == FALSE)
@@ -746,8 +743,12 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 				j++;
 			}
 		}
-		else
+		else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][2]] == initial_side &&
+				rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == initial_side)
 		{
+			printf("Side is done\n");
+		}
+		else {
 			printf("bruhium\n");
 		}
 	}
@@ -773,7 +774,7 @@ int		check_current_state(t_cube *rubik) {
 	int initial_side;
 
 	i = 0;
-	while (is_f2l_done(rubik->cube) == FALSE && i < 10)
+	while (is_f2l_done(rubik->cube) == FALSE && i < 4)
 	{
 		x = 0;
 		while (is_f2l_done(rubik->cube) == FALSE && x < 4)
@@ -784,7 +785,12 @@ int		check_current_state(t_cube *rubik) {
 			if (rubik->corner[0] != -1 && rubik->corner[1] != -1 &&
 				rubik->side[0] != -1 && rubik->side[1] != -1)
 			{
-				execute_f2l(rubik, initial_side);
+				if (!(rubik->corner[1] == FALSE && rubik->side[1] == FALSE &&
+						rubik->cube[initial_side][current_side_cubies[rubik->corner[0]][2]] == initial_side &&
+						rubik->cube[initial_side][current_side_cubies[rubik->corner[0]][1]] == initial_side))
+					execute_f2l(rubik, initial_side);
+				else
+					printf("already done\n");
 			}
 			x++;
 		}
