@@ -179,7 +179,9 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 
 	int i;
 	int j;
+	int couldnt_find;
 
+	couldnt_find = FALSE;
 	current_corner = rubik->fb_order[rubik->corner[0]];
 	current_side = rubik->fb_order[rubik->side[0]];
 	current = current_corner;
@@ -297,9 +299,9 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 
 				int positions_list[4] = {current, next, opposite, previous};
 				int moves_list[4][17] = {
-					{4, F, 1, R, -1, F, -1, R, 1},
-					{7, R, 1, U, -1, R, -1, U, 2, F, -1, U, -1, F},
-					{4, R, -1, F, 1, R, 1, F, -1},
+					{4, current, 1, next, -1, current, -1, next, 1},
+					{7, next, 1, B, -1, next, -1, B, 2, current, -1, B, -1, current, 1},
+					{4, next, -1, current, 1, next, 1, current, -1},
 					{8, B, 1, current, -1, B, -1, current, 1, B, 2, current, -1, B, 1, current, 1}
 				};
 
@@ -587,6 +589,7 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		}
 		else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == initial_side)
 		{
+			printf("2\n");
 			if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == initial_side)
 			{
 				printf("corner current, side current\n");
@@ -621,6 +624,10 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 					j++;
 				}
 			}
+			else
+			{
+				couldnt_find = TRUE;
+			}
 		}
 		else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == next_initial_side)
 		{
@@ -654,8 +661,6 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 					j++;
 				}
 			}
-			else
-				printf("ermh... what the deuce3?\n");
 		}
 	}
 	else if (is_corner_back == FALSE && is_side_back == FALSE)
@@ -752,6 +757,12 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			printf("bruhium\n");
 		}
 	}
+	if (couldnt_find == TRUE)
+	{
+		add_move_by_side_number(rubik, next, 1);
+		add_move_by_side_number(rubik, B, 1);
+		add_move_by_side_number(rubik, next, -1);
+	}
 }
 
 int		is_f2l_done(char cube[6][9])
@@ -774,10 +785,10 @@ int		check_current_state(t_cube *rubik) {
 	int initial_side;
 
 	i = 0;
-	while (is_f2l_done(rubik->cube) == FALSE && i < 4)
+	while (is_f2l_done(rubik->cube) == FALSE && i < 6)
 	{
 		x = 0;
-		while (is_f2l_done(rubik->cube) == FALSE && x < 4)
+		while (is_f2l_done(rubik->cube) == FALSE && x < 15)
 		{
 			initial_side = rubik->fb_order[x];
 			get_corner_cubie(rubik, initial_side);
