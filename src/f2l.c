@@ -493,7 +493,7 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 			int positions_list[2] = {current, next};
 			int moves_list[2][17] = {
 				{8, B, 1, next, 1, B, -1, next, -1 , B, -1, current, -1, B, 1, current, 1},
-				{7, B, -1, current, -1, B, 1, current, 1, B, 1, next, 1, B, -1, next, -1},
+				{8, B, -1, current, -1, B, 1, current, 1, B, 1, next, 1, B, -1, next, -1},
 			};
 
 			// U R    U' R'    d' L'       U L
@@ -755,6 +755,9 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		}
 		else {
 			printf("bruhium\n");
+			add_move_by_side_number(rubik, current_corner, 1);
+			add_move_by_side_number(rubik, B, 1);
+			add_move_by_side_number(rubik, current_corner, -1);
 		}
 	}
 	if (couldnt_find == TRUE)
@@ -785,7 +788,7 @@ int		check_current_state(t_cube *rubik) {
 	int initial_side;
 
 	i = 0;
-	while (is_f2l_done(rubik->cube) == FALSE && i < 6)
+	while (is_f2l_done(rubik->cube) == FALSE && i < 15)
 	{
 		x = 0;
 		while (is_f2l_done(rubik->cube) == FALSE && x < 15)
