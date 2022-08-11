@@ -552,6 +552,7 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		printf("corner back, side front\n");
 		if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == F)
 		{
+			printf("uh?\n");
 			if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == initial_side)
 			{
 				printf("corner F, side current\n");
@@ -589,7 +590,6 @@ void		execute_f2l(t_cube *rubik, int initial_side) {
 		}
 		else if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][0]] == initial_side)
 		{
-			printf("2\n");
 			if (rubik->cube[current_corner][current_side_cubies[rubik->corner[0]][1]] == initial_side)
 			{
 				printf("corner current, side current\n");
