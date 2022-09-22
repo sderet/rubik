@@ -5,6 +5,11 @@ void	rotate_face(t_cube *cube, int face, int reverse, char tmpcube[6][9])
 	char *tmp;
 
 	tmp = (char*)malloc(sizeof(char) * 3);
+	if (!tmp)
+	{
+		ft_putstr("Error: not enough memory.\n");
+		exit(EXIT_FAILURE);
+	}
 	if (reverse == FALSE)
 	{
 		get_row(tmpcube[face], 0, tmp);
@@ -37,6 +42,11 @@ void	turn_f(t_cube *cube, int reverse)
 	ft_memcpy(&tmpcube, &cube->cube, sizeof(cube->cube));
 	rotate_face(cube, F, reverse, tmpcube);
 	tmp = (char*)malloc(sizeof(char) * 3);
+	if (!tmp)
+	{
+		ft_putstr("Error: not enough memory.\n");
+		exit(EXIT_FAILURE);
+	}
 	if (reverse == FALSE)
 	{
 		get_row(tmpcube[U], 2, tmp);
@@ -69,6 +79,11 @@ void	turn_b(t_cube *cube, int reverse)
 	ft_memcpy(&tmpcube, &cube->cube, sizeof(cube->cube));
 	rotate_face(cube, B, reverse, tmpcube);
 	tmp = (char*)malloc(sizeof(char) * 3);
+	if (!tmp)
+	{
+		ft_putstr("Error: not enough memory.\n");
+		exit(EXIT_FAILURE);
+	}
 	if (reverse == FALSE)
 	{
 		get_col(tmpcube[R], 2, tmp);
@@ -101,6 +116,11 @@ void	turn_r(t_cube *cube, int reverse)
 	ft_memcpy(&tmpcube, &cube->cube, sizeof(cube->cube));
 	rotate_face(cube, R, reverse, tmpcube);
 	tmp = (char*)malloc(sizeof(char) * 3);
+	if (!tmp)
+	{
+		ft_putstr("Error: not enough memory.\n");
+		exit(EXIT_FAILURE);
+	}
 	if (reverse == FALSE)
 	{
 		get_col(tmpcube[U], 2, tmp);
@@ -133,6 +153,11 @@ void	turn_l(t_cube *cube, int reverse)
 	ft_memcpy(&tmpcube, &cube->cube, sizeof(cube->cube));
 	rotate_face(cube, L, reverse, tmpcube);
 	tmp = (char*)malloc(sizeof(char) * 3);
+	if (!tmp)
+	{
+		ft_putstr("Error: not enough memory.\n");
+		exit(EXIT_FAILURE);
+	}
 	if (reverse == FALSE)
 	{
 		get_col(tmpcube[B], 2, tmp);
@@ -165,6 +190,11 @@ void	turn_u(t_cube *cube, int reverse)
 	ft_memcpy(&tmpcube, &cube->cube, sizeof(cube->cube));
 	rotate_face(cube, U, reverse, tmpcube);
 	tmp = (char*)malloc(sizeof(char) * 3);
+	if (!tmp)
+	{
+		ft_putstr("Error: not enough memory.\n");
+		exit(EXIT_FAILURE);
+	}
 	if (reverse == FALSE)
 	{
 		get_row(tmpcube[R], 0, tmp);
@@ -197,6 +227,11 @@ void	turn_d(t_cube *cube, int reverse)
 	ft_memcpy(&tmpcube, &cube->cube, sizeof(cube->cube));
 	rotate_face(cube, D, reverse, tmpcube);
 	tmp = (char*)malloc(sizeof(char) * 3);
+	if (!tmp)
+	{
+		ft_putstr("Error: not enough memory.\n");
+		exit(EXIT_FAILURE);
+	}
 	if (reverse == FALSE)
 	{
 		get_row(tmpcube[F], 2, tmp);

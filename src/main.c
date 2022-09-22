@@ -307,6 +307,12 @@ int main(int argc, char **argv)
 		return (put_error("Usage: ./rubik \"[valid move sequence]\"\n"));
 	rubik = (t_cube*)malloc(sizeof(t_cube));
 	copy = (t_cube*)malloc(sizeof(t_cube));
+
+	if (!rubik || !copy)
+	{
+		ft_putstr("Error: not enough memory.\n");
+		exit(EXIT_FAILURE);
+	}
 	init_cube(rubik);
 	init_misc(rubik);
 	if (!verify_args(argv, rubik))
@@ -315,21 +321,30 @@ int main(int argc, char **argv)
 	solve_phase_1(rubik);
 	ft_putnbr(rubik->move_list_size);
 	ft_putchar('\n');
-	print_cube(rubik->cube);
-	print_concat_moves(rubik);
+
 	ft_memcpy(copy, rubik, sizeof(t_cube));
 	solve_f2l(rubik);
-	if (is_f2l_done(rubik->cube) == FALSE)
-	{
-		print_concat_moves(copy);
-		solve_phase_2(copy);
-		ft_putnbr(copy->move_list_size);
-		ft_putchar('\n');
-		solve_phase_3(copy);
-		ft_putnbr(copy->move_list_size);
-		ft_putchar('\n');
+	//if (is_f2l_done(rubik->cube) == FALSE)
+	//{
+	//	ft_putstr("couldnt f2l\n");
+	//	print_concat_moves(copy);
+	//	solve_phase_2(copy);
+	//	ft_putnbr(copy->move_list_size);
+	//	ft_putchar('\n');
+	//	solve_phase_3(copy);
+	//	ft_putnbr(copy->move_list_size);
+	//	ft_putchar('\n');
+	//	ft_memcpy(rubik, copy, sizeof(t_cube));
+	//}
+	solve_phase_2(copy);
+	ft_putnbr(copy->move_list_size);
+	ft_putchar('\n');
+	solve_phase_3(copy);
+	ft_putnbr(copy->move_list_size);
+	ft_putchar('\n');
+	if (is_f2l_done(rubik->cube) == FALSE || copy->move_list_size < rubik->move_list_size)
 		ft_memcpy(rubik, copy, sizeof(t_cube));
-	}
+
 	ft_putnbr(rubik->move_list_size);
 	ft_putchar('\n');
 	solve_phase_4(rubik);
@@ -344,5 +359,8 @@ int main(int argc, char **argv)
 	solve_phase_7(rubik);
 	ft_putnbr(rubik->move_list_size);
 	ft_putchar('\n');
+	print_concat_moves(rubik);
 	free(rubik);
+	free(copy);
+	return (0);
 }
