@@ -87,7 +87,7 @@ void			position_back_corners(t_cube *rubik)
 		}
 		i++;
 	}
-	while (!is_phase_6_done(rubik) && i++ < 15)
+	if (!is_phase_6_done(rubik))
 		phase6_turns(rubik, 0);
 }
 

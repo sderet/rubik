@@ -106,4 +106,6 @@ void			solve_phase_7(t_cube *rubik);
 
 void			solve_f2l(t_cube *rubik);
 
+int				is_f2l_done(char cube[6][9]);
+
 #endif
