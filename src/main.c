@@ -251,7 +251,7 @@ int		verify_args(char **argv, t_cube *rubik)
 	return (TRUE);
 }
 
-void	check_args(char **argv, t_cube *rubik)
+void	check_args(char **argv, t_cube *rubik, t_cube *copy)
 {
 	int			i;
 	int			i2;
@@ -291,13 +291,13 @@ void	check_args(char **argv, t_cube *rubik)
 	free(instructions);
 	if (error == TRUE)
 	{
+		free(rubik);
+		free(copy);
 		ft_putstr("Error: this move sequence is invalid.\n");
 		exit(EXIT_FAILURE);
 	}
 }
 
-//https://www.youtube.com/watch?v=EVxOn0QVVoE
-//https://github.com/Wiston999/python-rubik/blob/master/rubik_solver/Solver/CFOP/F2LSolver.py
 int main(int argc, char **argv)
 {
 	t_cube *rubik;
@@ -311,54 +311,41 @@ int main(int argc, char **argv)
 	if (!rubik || !copy)
 	{
 		ft_putstr("Error: not enough memory.\n");
+		if (rubik)
+			free(rubik);
 		exit(EXIT_FAILURE);
 	}
 	init_cube(rubik);
 	init_misc(rubik);
 	if (!verify_args(argv, rubik))
+	{
+		free(rubik);
+		free(copy);
 		return (put_error("Error: this move sequence is invalid.\n"));
-	check_args(argv, rubik);
+	}
+	check_args(argv, rubik, copy);
+
 	solve_phase_1(rubik);
-	ft_putnbr(rubik->move_list_size);
-	ft_putchar('\n');
 
 	ft_memcpy(copy, rubik, sizeof(t_cube));
 	solve_f2l(rubik);
-	//if (is_f2l_done(rubik->cube) == FALSE)
-	//{
-	//	ft_putstr("couldnt f2l\n");
-	//	print_concat_moves(copy);
-	//	solve_phase_2(copy);
-	//	ft_putnbr(copy->move_list_size);
-	//	ft_putchar('\n');
-	//	solve_phase_3(copy);
-	//	ft_putnbr(copy->move_list_size);
-	//	ft_putchar('\n');
-	//	ft_memcpy(rubik, copy, sizeof(t_cube));
-	//}
+
 	solve_phase_2(copy);
-	ft_putnbr(copy->move_list_size);
-	ft_putchar('\n');
 	solve_phase_3(copy);
-	ft_putnbr(copy->move_list_size);
-	ft_putchar('\n');
 	if (is_f2l_done(rubik->cube) == FALSE || copy->move_list_size < rubik->move_list_size)
 		ft_memcpy(rubik, copy, sizeof(t_cube));
 
-	ft_putnbr(rubik->move_list_size);
-	ft_putchar('\n');
+	if (is_f2l_done(rubik->cube) == FALSE)
+	{
+		free(rubik);
+		free(copy);
+		return (put_error("Error: could not solve this rubik's cube...\n"));
+	}
+
 	solve_phase_4(rubik);
-	ft_putnbr(rubik->move_list_size);
-	ft_putchar('\n');
 	solve_phase_5(rubik);
-	ft_putnbr(rubik->move_list_size);
-	ft_putchar('\n');
 	solve_phase_6(rubik);
-	ft_putnbr(rubik->move_list_size);
-	ft_putchar('\n');
 	solve_phase_7(rubik);
-	ft_putnbr(rubik->move_list_size);
-	ft_putchar('\n');
 	print_concat_moves(rubik);
 	free(rubik);
 	free(copy);

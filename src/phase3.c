@@ -60,6 +60,32 @@ static void		move_wrong_cubie(t_cube *rubik)
 	}
 }
 
+static void		move_unsolvable_cubie(t_cube *rubik)
+{
+	int sides[8] = {U, MIDDLE_RIGHT, R, DOWN, D, MIDDLE_LEFT, L, UP};
+	int adj[8] = {R, UP, D, MIDDLE_RIGHT, L, DOWN, U, MIDDLE_LEFT};
+	int i;
+
+	i = 0;
+	while (i < 4)
+	{
+		if (rubik->cube[sides[i * 2]][sides[(i * 2) + 1]] != sides[i * 2] ||
+			rubik->cube[adj[i * 2]][adj[(i * 2) + 1]] != adj[i * 2])
+		{
+			add_move_by_side_number(rubik, B, 1);
+			add_move_by_side_number(rubik, adj[i * 2], 1);
+			add_move_by_side_number(rubik, B, -1);
+			add_move_by_side_number(rubik, adj[i * 2], -1);
+			add_move_by_side_number(rubik, B, -1);
+			add_move_by_side_number(rubik, sides[i * 2], -1);
+			add_move_by_side_number(rubik, B, 1);
+			add_move_by_side_number(rubik, sides[i * 2], 1);
+			return;
+		}
+		i++;
+	}
+}
+
 static void		move_unreachable_cubie(t_cube *rubik)
 {
 	int sides[8] = {U, MIDDLE_RIGHT, R, DOWN, D, MIDDLE_LEFT, L, UP};
@@ -116,12 +142,23 @@ void			bottom_row_to_correct_cubie(t_cube *rubik, int dest)
 
 void			solve_phase_3(t_cube *rubik)
 {
+	int no_change_counter;
+	int previous_total_moves;
+
+	no_change_counter = 0;
 	while (!is_phase_3_done(rubik->cube))
 	{
+		previous_total_moves = rubik->move_list_size;
 		bottom_row_to_correct_cubie(rubik, 0);
 		turn_back(rubik);
 		move_wrong_cubie(rubik);
 		move_unreachable_cubie(rubik);
+		if (previous_total_moves + 1 == rubik->move_list_size)
+			no_change_counter += 1;
+		else
+			no_change_counter = 0;
+		if (no_change_counter >= 4)
+			move_unsolvable_cubie(rubik);
 	}
 	if (!is_phase_3_done(rubik->cube))
 	{

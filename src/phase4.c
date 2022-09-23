@@ -55,7 +55,6 @@ void			solve_phase_4(t_cube *rubik)
 	}
 	if (!is_phase_4_done(rubik->cube))
 	{
-		ft_putstr("phase 4 not done\n");
 		exit(EXIT_FAILURE);
 	}
 }

@@ -88,7 +88,6 @@ void			solve_phase_7(t_cube *rubik)
 	}
 	if (!is_phase_7_done(rubik))
 	{
-		ft_putstr("phase 7 not done lol\n");
 		exit(EXIT_FAILURE);
 	}
 }

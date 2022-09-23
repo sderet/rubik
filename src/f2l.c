@@ -798,6 +798,4 @@ int		check_current_state(t_cube *rubik) {
 void			solve_f2l(t_cube *rubik)
 {
 	check_current_state(rubik);
-	if (!is_f2l_done(rubik->cube))
-		ft_putstr("f2l not done\n");
 }
